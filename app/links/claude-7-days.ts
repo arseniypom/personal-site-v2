@@ -1,5 +1,4 @@
 // Long landing copy for /links/claude-7-days. Rendered by CourseLanding.tsx.
-// Text in [square brackets] is a placeholder to fill in before going live.
 // ==word== gets the yellow marker (rendered by Marked in CourseLanding.tsx).
 
 export type Tier = {
@@ -9,7 +8,6 @@ export type Tier = {
   name: string;
   price: string;
   tag?: string;
-  note?: string;
   features: string[];
   /** Shown as a highlighted box under the features. */
   bonus?: { label: string; title: string; text: string };
@@ -17,36 +15,34 @@ export type Tier = {
 };
 
 export type Landing = {
+  /** Small line above the headline. */
   eyebrow: string;
-  /** Headline split so `mark` gets the yellow marker. */
   headline: string;
   sub: string;
-  newYear: string;
-  facts: string[];
+  /** One quiet line under the hero buttons. */
+  meta: string;
   /** Label of every button that scrolls to the plans. */
   cta: string;
   painsTitle: string;
   pains: { lead: string; rest: string }[];
-  outcomesTitle: string;
-  outcomes: { title: string; text: string }[];
-  outcomesExtra: string;
   levelsTitle: string;
   levelsSub: string;
+  /** `text` is what you have after that day. */
   levels: { title: string; text: string }[];
+  /** Extra row at the end of the levels list. */
   personal: { title: string; text: string };
   author: {
     hello: string;
     photo: string;
-    text: string[];
-    badges: { value: string; label: string; flag?: boolean }[];
+    text: string;
+    stats: { value: string; label: string; flag?: boolean }[];
   };
   pricingTitle: string;
-  pricingSub: string;
   /** A tier shown as already gone (scarcity anchor), without a button. */
-  soldOut?: { name: string; perk: string };
+  soldOut?: string;
   tiers: Tier[];
-  terms: string[];
-  extraCost: string;
+  /** One line under the plans: payment, access date, extra cost. */
+  terms: string;
   faq: { q: string; a: string }[];
   close: { title: string; text: string };
 };
@@ -61,58 +57,42 @@ const STRIPE_LIVE = process.env.VERCEL_ENV === 'production';
 const stripeLink = (path: string) => `https://buy.stripe.com/${STRIPE_LIVE ? '' : 'test_'}${path}`;
 
 export const claude7Days: Landing = {
-  eyebrow: `7-day course · Starts ${START_DATE}`,
+  eyebrow: `Starts ${START_DATE}`,
   headline: 'Learn to use Claude ==properly== in 7 days',
-  sub: 'Instead of digging through hundreds of guides, follow one clear plan from a Big Tech engineer and entrepreneur who uses Claude at work every day.',
-  newYear: 'Start 2027 knowing what you’re doing, with an AI setup built around your work.',
-  facts: ['Video + text', 'Watch any time', 'From 30 min a day', 'No coding'],
-    cta: 'Join for $93',
+  sub: 'Start 2027 knowing what you’re doing, with an AI setup built around your work.',
+  meta: 'Video + text · Watch any time · From 30 min a day · No coding',
+  cta: 'Join for $93',
 
   painsTitle: 'Where most people get stuck',
   // Each pain is named by 4+ of 9 competitor pages (Ben, Remy, gconf, 6 Maven courses).
   pains: [
     { lead: 'You use Claude like a search box', rest: 'and know it can do much more' },
-    { lead: 'Answers look fine but miss the point,', rest: 'so you rewrite them yourself' },
-    { lead: 'Emails, documents and reports', rest: 'still take up most of your week' },
+    { lead: 'Answers look fine at first,', rest: 'but you’re still a long way from the result you needed' },
+    { lead: 'You copy-paste between Claude and your other tools', rest: 'for the same tasks every week' },
     { lead: 'Skills and agents sound useful,', rest: 'but you don’t know where to start' },
-    { lead: 'You’ve tried it a few times,', rest: 'and it never became a habit' },
   ],
-
-  outcomesTitle: 'By ==December 13== you’ll have',
-  outcomes: [
-    { title: 'Claude that knows your work', text: 'Your role, your style, your usual tasks' },
-    { title: 'Tasks handed off to Claude', text: 'Emails, research, documents, reports' },
-    { title: 'Your own Skills', text: 'Weekly tasks in one click' },
-    { title: 'Workflows on a schedule', text: 'Like a morning summary of your inbox' },
-    { title: 'A tool built without code', text: 'A simple website or internal tool' },
-  ],
-  outcomesExtra: 'Plus my ready-made Skills and prompts to start from.',
 
   levelsTitle: '7 levels, one a day',
-  levelsSub: 'A new lesson opens every morning.',
+  levelsSub: 'I cut hundreds of guides down to one plan. A new lesson opens every morning, and by ==December 13== you have all of this.',
   levels: [
-    { title: 'Set up', text: 'Tell Claude about yourself, your work and how you write, so its answers fit you.' },
-    { title: 'Memory', text: 'Set up Projects that keep your files, decisions and preferences between chats.' },
-    { title: 'Handing off tasks', text: 'Emails, research, documents and reports. How to brief Claude and check what it gives back.' },
-    { title: 'Skills', text: 'Teach Claude a task once, then run it again with one click.' },
-    { title: 'Automation', text: 'Workflows that run on a schedule without you starting them.' },
-    { title: 'Build without code', text: 'Describe a simple website or internal tool and get a working version.' },
-    { title: 'Your AI system', text: 'Put it together into one setup you’ll use every day.' },
+    { title: 'Set up', text: 'Claude knows your role, your style and your usual tasks.' },
+    { title: 'Memory', text: 'Projects keep your files, decisions and preferences between chats.' },
+    { title: 'Handing off tasks', text: 'Emails, research, documents and reports, with Claude writing the first draft.' },
+    { title: 'Skills', text: 'Tasks you repeat every week run with one click.' },
+    { title: 'Automation', text: 'Workflows run on a schedule, like a morning summary of your inbox.' },
+    { title: 'Build without code', text: 'A simple website or internal tool, made by describing it.' },
+    { title: 'Your AI system', text: 'Everything in one setup you’ll use every day.' },
   ],
-
   personal: {
-    title: 'Bring your own tasks',
-    text: 'After you join, send me a task you’d like Claude to handle. I’ll pick a few and record extra walkthroughs on them for everyone.',
+    title: 'Your own tasks',
+    text: 'Send me a task after you join. I’ll pick a few and record extra walkthroughs for everyone.',
   },
 
   author: {
     hello: 'Hi, I’m Arsenii',
     photo: '/arsenii-course.jpg',
-    text: [
-      'I’ve been building software for 8 years, in Big Tech and in startups, and I work with AI tools every day. I know how they work inside, so I can show you ==what matters== and leave out the rest.',
-      'I explain it in plain language. You don’t need a tech background to follow the course.',
-    ],
-    badges: [
+    text: 'I’ve been building software for 8 years, in Big Tech and in startups, and I work with AI tools every day. I know how they work inside, so I can show you ==what matters== and leave out the rest, in plain language.',
+    stats: [
       { value: '8 years', label: 'Big Tech, AI startups, entrepreneurship' },
       { value: 'UK Global Talent', label: 'Recognised by the UK for exceptional work in tech', flag: true },
       { value: '20+', label: 'people I’ve coached to senior roles and product launches' },
@@ -120,8 +100,7 @@ export const claude7Days: Landing = {
   },
 
   pricingTitle: 'Pick your plan',
-  pricingSub: `One payment. The first level opens on ${START_DATE}.`,
-  soldOut: { name: 'Early bird', perk: 'Standard + 30-minute 1:1 call with me' },
+  soldOut: 'Early bird with a 30-minute 1:1 call is sold out',
   tiers: [
     {
       id: 'early-bird',
@@ -153,11 +132,7 @@ export const claude7Days: Landing = {
       },
     },
   ],
-  terms: [
-    'One payment, no subscription',
-    `Access arrives by email on ${START_DATE}`,
-  ],
-  extraCost: 'You’ll also need Claude Pro, about $20 a month, paid to Anthropic. Not included.',
+  terms: `One payment · Access by email on ${START_DATE} · Claude Pro (about $20 a month) is paid separately`,
 
   faq: [
     {
@@ -167,10 +142,6 @@ export const claude7Days: Landing = {
     {
       q: 'Which Claude plan do I need?',
       a: 'Claude Pro, about $20 a month. Some of what we set up needs a paid plan.',
-    },
-    {
-      q: 'How much time does it take?',
-      a: 'From 30 minutes a day. Each level is a short video and a text guide you follow step by step.',
     },
     {
       q: 'What if I fall behind?',

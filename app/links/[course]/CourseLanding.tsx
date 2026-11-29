@@ -69,66 +69,43 @@ export default function CourseLanding({ course, l }: { course: Course; l: Landin
       </header>
 
       <main className={s.main}>
-        {/* Hero */}
+        {/* Hero: one line above, headline, one sentence, one button. */}
         <section className={s.hero} data-section="hero">
           <p className={s.eyebrow}>{l.eyebrow}</p>
           <h1 className={s.h1}>
             <Marked text={l.headline} />
           </h1>
           <p className={s.sub}>{l.sub}</p>
-          <p className={s.newYear}>{l.newYear}</p>
-          <ul className={s.facts}>
-            {l.facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
           <div className={s.heroCtas}>
             <a className={s.cta} href="#plans" data-cta="hero">
               {l.cta}
             </a>
-            <a className={s.ghost} href="#levels" data-cta="hero_levels">
-              See the 7 levels
+            <a className={s.textLink} href="#levels" data-cta="hero_levels">
+              See the 7 levels ↓
             </a>
           </div>
+          <p className={s.meta}>{l.meta}</p>
         </section>
 
-        {/* Pains + outcomes */}
-        <div className={s.two}>
-          <section className={`${s.card} ${s.pains}`} data-section="pains">
-            <h2 className={s.h2}>{l.painsTitle}</h2>
-            <ul className={s.painList}>
-              {l.pains.map((p) => (
-                <li key={p.lead}>
-                  <b>{p.lead}</b> {p.rest}
-                </li>
-              ))}
-            </ul>
-          </section>
+        {/* Pains: plain text on the page, no card */}
+        <section className={s.pains} data-section="pains">
+          <h2 className={s.h2big}>{l.painsTitle}</h2>
+          <ul className={s.painList}>
+            {l.pains.map((p) => (
+              <li key={p.lead}>
+                <b>{p.lead}</b> {p.rest}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          <section className={`${s.card} ${s.gains}`} data-section="outcomes">
-            <h2 className={s.h2}>
-              <Marked text={l.outcomesTitle} />
-            </h2>
-            <ul className={s.outcomes}>
-              {l.outcomes.map((o) => (
-                <li key={o.title}>
-                  <Check />
-                  <div>
-                    <b>{o.title}</b>
-                    <span>{o.text}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <p className={s.extra}>{l.outcomesExtra}</p>
-          </section>
-        </div>
-
-        {/* Levels */}
+        {/* Levels: the program and the outcome in one list */}
         <section id="levels" className={s.levelsWrap} data-section="levels">
           <div className={s.sectionHead}>
             <h2 className={s.h2big}>{l.levelsTitle}</h2>
-            <p className={s.hint}>{l.levelsSub}</p>
+            <p className={s.hint}>
+              <Marked text={l.levelsSub} />
+            </p>
           </div>
           <ol className={s.levels}>
             {l.levels.map((lv, i) => (
@@ -145,52 +122,45 @@ export default function CourseLanding({ course, l }: { course: Course; l: Landin
                 </div>
               </li>
             ))}
+            <li className={`${s.level} ${s.personal}`}>
+              <span className={s.levelNum}>+</span>
+              <div>
+                <h3 className={s.h3}>{l.personal.title}</h3>
+                <p>{l.personal.text}</p>
+              </div>
+            </li>
           </ol>
-          <div className={s.personal}>
-            <h3 className={s.h3}>{l.personal.title}</h3>
-            <p>{l.personal.text}</p>
-          </div>
         </section>
 
         {/* Author */}
         <section className={`${s.card} ${s.author}`} data-section="author">
-          <h2 className={`${s.h2big} ${s.authorHello}`}>{l.author.hello}</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className={s.authorPhoto} src={l.author.photo} alt="Arsenii" />
-          <div className={s.authorText}>
-            {l.author.text.map((t) => (
-              <p key={t} className={s.text}>
-                <Marked text={t} />
-              </p>
-            ))}
+          <div className={s.authorBody}>
+            <h2 className={s.h2big}>{l.author.hello}</h2>
+            <p className={s.text}>
+              <Marked text={l.author.text} />
+            </p>
+            <ul className={s.stats}>
+              {l.author.stats.map((b) => (
+                <li key={b.label}>
+                  <b>
+                    {b.flag && <UkFlag />}
+                    {b.value}
+                  </b>
+                  <span>{b.label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className={s.badges}>
-            {l.author.badges.map((b) => (
-              <li key={b.label}>
-                <b>
-                  {b.flag && <UkFlag />}
-                  {b.value}
-                </b>
-                <span>{b.label}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* Plans */}
         <section id="plans" className={s.plansWrap} data-section="plans">
           <div className={s.sectionHead}>
             <h2 className={s.h2big}>{l.pricingTitle}</h2>
-            <p className={s.hint}>{l.pricingSub}</p>
+            {l.soldOut && <p className={s.soldOut}>{l.soldOut}</p>}
           </div>
-          {l.soldOut && (
-            <div className={s.soldOut}>
-              <span>
-                <b>{l.soldOut.name}</b> · {l.soldOut.perk}
-              </span>
-              <span className={s.soldTag}>Sold out</span>
-            </div>
-          )}
           <div className={s.plans}>
             {l.tiers.map((t) => (
               <article key={t.id} className={`${s.plan} ${t.featured ? s.featured : ''}`}>
@@ -199,7 +169,6 @@ export default function CourseLanding({ course, l }: { course: Course; l: Landin
                   {t.tag && <span className={s.tag}>{t.tag}</span>}
                 </div>
                 <div className={s.price}>{t.price}</div>
-                {t.note && <p className={s.priceNote}>{t.note}</p>}
                 <ul className={s.features}>
                   {t.features.map((f) => (
                     <li key={f}>
@@ -221,15 +190,7 @@ export default function CourseLanding({ course, l }: { course: Course; l: Landin
               </article>
             ))}
           </div>
-          <div className={s.terms}>
-            <ul>
-              {l.terms.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            <p className={s.extraCost}>{l.extraCost}</p>
-            <p className={s.secure}>Secure checkout by Stripe</p>
-          </div>
+          <p className={s.terms}>{l.terms}</p>
         </section>
 
         {/* FAQ */}
