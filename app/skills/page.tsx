@@ -149,8 +149,7 @@ export default function SkillsPage() {
               trackAs="2. First skill"
               note="Attach 2–3 results you liked:"
               text={`Use Skill Creator to make me a skill for [the job, in two or three sentences].
-Copy the structure and tone of the attached examples.
-Ask me what you’re unsure of first, one question at a time. Then test the skill on one real example and show me the result before saving.`}
+Copy the structure and tone of the attached examples.`}
             />
             <CopyPrompt
               trackAs="3. Find first skills"
@@ -209,15 +208,15 @@ Show me the skill before saving and point out any rule I didn’t actually say.`
               </div>
             </div>
             <CopyPrompt
-              trackAs="5. Trigger test"
-              text={`List all my skills. For each, write 3 requests where you’d use it and 1 similar request where you shouldn’t.
-Flag skills with vague or overlapping descriptions and suggest better ones. Don’t change anything yet.`}
+              trackAs="5. Description review"
+              text={`Read the descriptions of all my skills. Flag the ones that are vague or overlap with each other.
+For each, write a better description that says what the skill does and the words I’d use to ask for it.`}
             />
             <CopyPrompt
               trackAs="6. Lessons"
               title="At the end of each chat that used a skill"
               text={`Update the [name] skill with what I corrected in this chat.
-Add each correction as one line in a “Lessons” section at the end.
+If a correction applies every time, put it into the steps. If it’s an edge case, add it as one line in a “Lessons” section.
 Show me what changed before saving.`}
             />
             <Tip>
@@ -288,9 +287,9 @@ For each new skill, name the connector and schedule it needs. Put it in a table,
             <p>Newer models can outgrow rules written for older ones. Boris Cherny, who created Claude Code, recommends this check.</p>
             <CopyPrompt
               trackAs="10. No-skills test"
-              text={`Do this task twice: once with my [name] skill and once without any of my skills.
-Show both results side by side and say which is better.
-If the version without the skill wins, list the rules to remove from the skill.`}
+              note="Do the task in a chat with skills off, then paste that result into a chat with the skill on:"
+              text={`Here is a result made without my [name] skill. Do the same task with the skill and compare the two.
+If the version without the skill is better anywhere, list the rules in the skill that caused it and suggest removing them.`}
             />
             <CopyPrompt
               trackAs="11. Disable skills"
