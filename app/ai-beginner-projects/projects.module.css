@@ -8,8 +8,6 @@
 .page a:focus-visible { outline: 2px solid #ffd94d; outline-offset: 4px; border-radius: 6px; }
 
 .header { padding: 8px 6px 26px; }
-.brand { font-size: 18px; font-weight: 600; letter-spacing: .01em; color: #6f676b; }
-.brand span { color: #fff; }
 
 .title {
   margin: 28px 6px 0;

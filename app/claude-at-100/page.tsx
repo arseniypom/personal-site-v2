@@ -1,21 +1,23 @@
+import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import CopyPrompt from './CopyPrompt';
 import styles from './guide.module.css';
+import { START_DATE } from '../links/claude-7-days';
 
 export const metadata: Metadata = {
-  title: 'Claude at 100%',
+  title: 'Level up your Claude',
   description: '8 Claude features worth setting up, with where to turn each one on and a prompt to copy.',
   alternates: { canonical: '/claude-at-100' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Claude at 100%',
+    title: 'Level up your Claude',
     description: '8 Claude features worth setting up, with a prompt to copy for each one.',
     url: '/claude-at-100',
   },
 };
-export const viewport: Viewport = { themeColor: '#0f0b0d', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
 
 type Path = {
   /** Small label before the path, e.g. "Cowork". */
@@ -182,8 +184,11 @@ const features: Feature[] = [
 /** Quick wins for the Start here row: all work on the free plan. */
 const startHere = ['instructions', 'projects', 'connectors', 'skills'];
 
-/** One colour per feature, from the site's extra palette. Used for the number in the title and in the contents. */
-const tones = ['#ffd94d', '#a78bfa', '#ff9a3d', '#5eead4', '#f472b6', '#93c5fd', '#bef264', '#fca5a5'];
+/** One colour per feature, deepened so numbers and bars read on the light background. Used for the number in the title and in the contents. */
+const tones = ['#e0a100', '#7c4dff', '#ea6a0a', '#0d9488', '#db2777', '#2563eb', '#65a30d', '#dc2626'];
+
+/** The course promo goes after this many features (after the four quick wins). */
+const promoAfter = 4;
 
 /** Settings path as one quiet line: Settings › Your Claude › Instructions */
 function PathLine({ steps }: { steps: string[] }) {
@@ -259,18 +264,16 @@ function FeatureBlock({ f, index }: { f: Feature; index: number }) {
   );
 }
 
-export default function ClaudeAt100Page() {
+export default function LevelUpClaudePage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.light}`}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/">
-          <span>Arsenii</span>, Software Engineer
-        </a>
+        <ResourcesBackLink />
       </header>
 
       <main>
         <h1 className={styles.title}>
-          Claude at <span>100%</span>
+          <span>Level up</span> your Claude
         </h1>
         <p className={styles.lead}>
           8 Claude features worth setting up. For each one: where to turn it on and a prompt to copy.
@@ -293,19 +296,24 @@ export default function ClaudeAt100Page() {
         </nav>
 
         <div className={styles.features}>
-          {features.map((f, i) => <FeatureBlock key={f.id} f={f} index={i} />)}
+          {features.slice(0, promoAfter).map((f, i) => <FeatureBlock key={f.id} f={f} index={i} />)}
+
+          <aside className={styles.course} aria-label="Course">
+            <div>
+              <p className={styles.courseEyebrow}>Course · Starts {START_DATE}</p>
+              <h2>
+                Learn to use Claude <mark>properly</mark> <span className={styles.courseDuration}>in 7 days</span>
+              </h2>
+              <p>Setup, memory, Skills and automations, one level a day. From 30 minutes a day, no code.</p>
+            </div>
+            <a className={styles.courseCta} href="/links/claude-7-days">
+              See the course
+            </a>
+          </aside>
+
+          {features.slice(promoAfter).map((f, i) => <FeatureBlock key={f.id} f={f} index={i + promoAfter} />)}
         </div>
 
-        <section className={styles.closing}>
-          <div className={styles.blob1}></div>
-          <div className={styles.blob2}></div>
-          <h2>Want to go further? I’m making two full courses.</h2>
-          <p>Join the waitlist to get the early price.</p>
-          <div className={styles.ctaRow}>
-            <a className={styles.cta} href="/links/claude-7-days">Master Claude in 7 Days</a>
-            <a className={styles.cta} href="/links/video-editing">Edit Videos with Claude</a>
-          </div>
-        </section>
 
       </main>
 

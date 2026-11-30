@@ -1,3 +1,4 @@
+import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { Metadata, Viewport } from 'next';
 import styles from './projects.module.css';
 
@@ -243,9 +244,7 @@ export default function BeginnerProjectsPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/">
-          <span>Arsenii</span>, Software Engineer
-        </a>
+        <ResourcesBackLink />
       </header>
 
       <main>

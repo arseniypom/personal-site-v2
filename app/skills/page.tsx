@@ -1,3 +1,4 @@
+import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
@@ -109,9 +110,7 @@ export default function SkillsPage() {
   return (
     <div className={`${styles.page} ${own.light}`}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/">
-          <span>Arsenii</span>, Software Engineer
-        </a>
+        <ResourcesBackLink />
       </header>
 
       <main>

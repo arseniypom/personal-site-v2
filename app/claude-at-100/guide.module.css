@@ -10,8 +10,6 @@
 .page :target { scroll-margin-top: 24px; }
 
 .header { padding: 8px 6px 26px; }
-.brand { font-size: 18px; font-weight: 600; letter-spacing: .01em; color: var(--g-faint, #6f676b); }
-.brand span { color: var(--g-ink, #fff); }
 
 .title {
   margin: 28px 6px 0;
@@ -135,33 +133,6 @@
 }
 .promptText mark { padding: 1px 4px; border-radius: 6px; background: var(--g-mark-bg, rgba(255, 217, 77, .14)); color: var(--g-mark-text, #ffd94d); }
 
-/* Closing CTA, orange like the finale tile in the design doc */
-.closing {
-  position: relative;
-  overflow: hidden;
-  margin-top: 40px;
-  padding: clamp(32px, 5.5vw, 72px);
-  border-radius: 30px;
-  background: linear-gradient(150deg, #ff9a3d 0%, #f97316 55%, #ea580c 100%);
-  color: #fff;
-}
-.closing h2, .closing p, .ctaRow { position: relative; }
-.closing h2 { margin: 0; max-width: 16em; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.05; font-weight: 600; letter-spacing: -.025em; }
-.closing p { margin: 20px 0 0; max-width: 30em; font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: #ffe8d6; }
-.ctaRow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.cta {
-  padding: 14px 24px;
-  border-radius: 999px;
-  font-size: 17px;
-  font-weight: 600;
-  transition: background-color .15s ease, color .15s ease;
-}
-.cta { background: #fff; color: #7c2d06; }
-.cta:hover { background: #ffd94d; color: #241c04; }
-.blob1, .blob2 { position: absolute; border-radius: 64px; pointer-events: none; }
-.blob1 { right: -60px; bottom: -80px; width: 300px; height: 300px; background: rgba(255, 255, 255, .16); transform: rotate(14deg); }
-.blob2 { right: 40px; bottom: -120px; width: 260px; height: 260px; background: rgba(255, 255, 255, .22); transform: rotate(-8deg); }
-
 .footer { display: flex; justify-content: space-between; gap: 16px; padding: 34px 6px 0; font-size: 15px; color: var(--g-faint, #6f676b); }
 .footer a { color: var(--g-muted, #8a8286); }
 .footer a:hover { color: var(--g-ink, #fff); }
@@ -178,16 +149,12 @@
   .toc { gap: 8px; margin-top: 24px; }
   .toc a { font-size: 14px; padding: 7px 13px 7px 8px; }
   .features { margin-top: 36px; }
-  .closing { margin-top: 24px; }
-  .closing { border-radius: 24px; }
   .prompt { border-radius: 20px; }
   .featureBody > p { font-size: 16px; }
   .promptText { font-size: 14px; }
-  .closing p { font-size: 16px; }
-  .blob1, .blob2 { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .toc a, .copy, .cta, .turnOn, .chevron { transition: none; }
+  .toc a, .copy, .courseCta, .turnOn, .chevron { transition: none; }
 }
 
 /* Fade makes the clipped preview explicit; Copy always uses the full text. */
@@ -198,3 +165,97 @@
 .promptToggle:hover { color: var(--g-ink, #fff); background: var(--g-soft-hover, rgba(255,255,255,.08)); }
 .promptToggle:focus-visible { outline: 2px solid var(--g-focus, #ffd94d); outline-offset: 4px; }
 .promptChevronUp { transform: rotate(180deg); }
+
+/* Light warm theme (same palette as the course landing), used by /claude-at-100 and /prompt-audit.
+   The rules above read --g-* variables with dark defaults. Colour roles stay the same:
+   ink = titles, reading text a step lighter, yellow only on what you press (Copy) and the marker. */
+:global(html):has(.light),
+:global(body):has(.light) {
+  background: #fbf7f1;
+}
+.light {
+  --g-ink: #1a1816;
+  --g-text2: #1a1816;
+  --g-text: #4a433e;
+  --g-tip-text: #3a3430;
+  --g-muted: #8f8780;
+  --g-faint: #a39b94;
+  --g-line: rgba(26, 24, 22, .09);
+  --g-soft: rgba(26, 24, 22, .05);
+  --g-soft-hover: rgba(26, 24, 22, .08);
+  --g-surface: #fff;
+  --g-surface-shadow: 0 1px 2px rgba(26, 24, 22, .04), inset 0 0 0 1px rgba(26, 24, 22, .09);
+  --g-focus: #1a1816;
+  --g-accent-text: #1a1816;
+  --g-accent-bg: #ffd94d;
+  --g-accent-pad: 0 .12em;
+  --g-mark-bg: rgba(255, 217, 77, .55);
+  --g-mark-text: #1a1816;
+  background: #fbf7f1;
+  color: #1a1816;
+}
+.light .toc a.start { background: rgba(255, 217, 77, .4); box-shadow: inset 0 0 0 1.5px rgba(224, 161, 0, .5); }
+.light .startHint span { background: none; padding: 0; color: #b07d00; }
+
+/* Course promo between section 1 and the divider above section 2: compact, one hook + one CTA */
+.course {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 20px 32px;
+  margin: 0 0 56px;
+  padding: 28px 32px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, #ff9a3d 0%, #f97316 55%, #ea580c 100%);
+  color: #fff;
+}
+.courseEyebrow {
+  margin: 0 0 10px;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(26, 24, 22, 0.18);
+  font-size: 13px;
+  font-weight: 600;
+}
+.course h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.course mark {
+  color: #1a1816;
+  background: #ffd94d;
+  padding: 0 0.12em;
+  border-radius: 6px;
+}
+.course p:not(.courseEyebrow) {
+  margin: 10px 0 0;
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #ffe8d6;
+}
+.courseCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #fff;
+  color: #7c2d06;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.courseCta:hover { background: #ffd94d; color: #241c04; }
+@media (max-width: 640px) {
+  .course { grid-template-columns: 1fr; margin-bottom: 40px; padding: 24px; border-radius: 24px; }
+  .course h2 { font-size: clamp(1.0625rem, 5.5vw, 1.5rem); text-wrap: wrap; }
+  .courseDuration { display: block; }
+}

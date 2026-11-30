@@ -1,3 +1,4 @@
+import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
@@ -79,11 +80,9 @@ function Section({
 
 export default function PromptAuditPage() {
   return (
-    <div className={`${styles.page} ${own.light}`}>
+    <div className={`${styles.page} ${styles.light}`}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/">
-          <span>Arsenii</span>, Software Engineer
-        </a>
+        <ResourcesBackLink />
       </header>
 
       <main>
@@ -114,15 +113,15 @@ export default function PromptAuditPage() {
             />
           </Section>
 
-          <aside className={own.course} aria-label="Course">
+          <aside className={styles.course} aria-label="Course">
             <div>
-              <p className={own.courseEyebrow}>Course · Starts {START_DATE}</p>
+              <p className={styles.courseEyebrow}>Course · Starts {START_DATE}</p>
               <h2>
-                Learn to use Claude <mark>properly</mark> <span className={own.courseDuration}>in 7 days</span>
+                Learn to use Claude <mark>properly</mark> <span className={styles.courseDuration}>in 7 days</span>
               </h2>
               <p>Setup, memory, Skills and automations, one level a day. From 30 minutes a day, no code.</p>
             </div>
-            <a className={own.courseCta} href="/links/claude-7-days">
+            <a className={styles.courseCta} href="/links/claude-7-days">
               See the course
             </a>
           </aside>
