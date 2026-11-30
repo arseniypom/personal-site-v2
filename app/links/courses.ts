@@ -11,6 +11,7 @@
  * Test card: 4242 4242 4242 4242, any future date, any CVC.
  */
 import { claude7Days, type Landing } from './claude-7-days';
+import { videoEditing, type ProductPage } from './video-editing';
 
 const STRIPE_LIVE = process.env.VERCEL_ENV === 'production';
 const stripeLink = (path: string) => `https://buy.stripe.com/${STRIPE_LIVE ? '' : 'test_'}${path}`;
@@ -37,6 +38,8 @@ export type Course = {
   checkoutUrl: string;
   /** Full landing page (author, levels, plans, FAQ). Without it the short fake-door page is shown. */
   landing?: Landing;
+  /** Landing for a ready product with one price (ProductLanding). Takes precedence over `landing`. */
+  product?: ProductPage;
 };
 
 export const courses: Course[] = [
@@ -68,10 +71,12 @@ export const courses: Course[] = [
     landing: claude7Days,
   },
   {
+    // Now a ready product ($29 guide + kit), rendered from `product`. The fields below `tone`
+    // only feed the old fake-door layout and are kept for the type.
     slug: 'video-editing',
-    title: 'Edit Videos with Claude',
-    buttonSub: 'Finished Reels without editing by hand',
-    subtitle: 'Polished, motion-driven Reels without spending hours in an editor.',
+    title: 'AI Editing System',
+    buttonSub: 'Edit your reels with Claude. Guide + kit, $29',
+    subtitle: 'The system I use for every reel on @ask.arsenii: a 19-page guide and a kit folder you hand to Claude.',
     tone: 'purple',
     listTitle: 'What you’ll learn',
     items: [
@@ -83,7 +88,9 @@ export const courses: Course[] = [
     ],
     extra: 'Bonus: my own editing Skills and references from my Reels.',
     price: '$29',
-    checkoutUrl: stripeLink('00waEX5RQaOP4eX8suafS01'),
+    // The old $1 reservation link is retired: the product page has its own checkout (videoEditing.offer).
+    checkoutUrl: '',
+    product: videoEditing,
   },
 ];
 

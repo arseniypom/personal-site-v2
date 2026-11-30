@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { courses, getCourse, LAUNCH_BY } from '../courses';
 import styles from './course.module.css';
 import CourseLanding from './CourseLanding';
+import ProductLanding from './ProductLanding';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => courses.map((c) => ({ course: c.slug }));
@@ -10,7 +11,7 @@ type Props = { params: Promise<{ course: string }> };
 
 export async function generateViewport({ params }: Props): Promise<Viewport> {
   const c = getCourse((await params).course);
-  return c?.landing
+  return c?.landing || c?.product
     ? { themeColor: '#fbf7f1', colorScheme: 'light' }
     : { themeColor: '#0f0b0d', colorScheme: 'dark' };
 }
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CoursePage({ params }: Props) {
   const c = getCourse((await params).course);
   if (!c) notFound();
+  if (c.product) return <ProductLanding course={c} l={c.product} />;
   if (c.landing) return <CourseLanding course={c} l={c.landing} />;
 
   return (

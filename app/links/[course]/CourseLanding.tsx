@@ -3,7 +3,7 @@ import type { Landing } from '../claude-7-days';
 import s from './landing.module.css';
 import CourseTracking from './CourseTracking';
 
-function UkFlag() {
+export function UkFlag() {
   return (
     <svg className={s.flag} viewBox="0 0 60 30" aria-hidden>
       <clipPath id="uk-t">
@@ -19,7 +19,7 @@ function UkFlag() {
 }
 
 /** Renders ==word== segments with the yellow marker. */
-function Marked({ text }: { text: string }) {
+export function Marked({ text }: { text: string }) {
   return (
     <>
       {text.split('==').map((part, i) =>
@@ -46,7 +46,7 @@ const LEVEL_COLORS = [
   ['#7c4dff', '#fff'],
 ];
 
-const Check = () => (
+export const Check = () => (
   <svg className={s.check} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>

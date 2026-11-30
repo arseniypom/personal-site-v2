@@ -14,7 +14,7 @@ type Props = { params: Promise<{ course: string }> };
 
 export async function generateViewport({ params }: Props): Promise<Viewport> {
   const c = getCourse((await params).course);
-  return c?.landing
+  return c?.landing || c?.product
     ? { themeColor: '#fbf7f1', colorScheme: 'light' }
     : { themeColor: '#0f0b0d', colorScheme: 'dark' };
 }
@@ -22,7 +22,7 @@ export async function generateViewport({ params }: Props): Promise<Viewport> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCourse((await params).course);
   return c
-    ? { title: `${c.landing ? 'You’re in' : 'Spot reserved'} · ${c.title}`, robots: { index: false, follow: false } }
+    ? { title: `${c.product ? 'Thank you' : c.landing ? 'You’re in' : 'Spot reserved'} · ${c.title}`, robots: { index: false, follow: false } }
     : {};
 }
 
@@ -36,8 +36,8 @@ export default async function ReservedPage({ params }: Props) {
   const c = getCourse((await params).course);
   if (!c) notFound();
 
-  // Courses with the full landing use its light theme here too.
-  if (c.landing) {
+  // Courses with the full landing (and ready products) use its light theme here too.
+  if (c.landing || c.product) {
     return (
       <div className={light.page}>
         <main className={`${light.main} ${light.doneMain}`}>
@@ -46,10 +46,18 @@ export default async function ReservedPage({ params }: Props) {
               <CheckIcon />
             </div>
             <p className={light.doneCourse}>{c.title}</p>
-            <h1 className={light.h2big}>You’re in</h1>
+            <h1 className={light.h2big}>{c.product ? 'Thank you' : 'You’re in'}</h1>
             <p className={light.text}>
-              Payment received. On {START_DATE} you’ll get an email with access to the course.
+              {c.product
+                ? 'Payment received. The download link for the guide and the kit is on its way to your inbox.'
+                : `Payment received. On ${START_DATE} you’ll get an email with access to the course.`}
             </p>
+            {c.product && (
+              <p className={light.doneNote}>
+                Nothing after 10 minutes? Check your spam folder, or email{' '}
+                <a href="mailto:arsenii@pomazkov.com">arsenii@pomazkov.com</a>.
+              </p>
+            )}
             <a className={`${light.cta} ${light.doneBack}`} href="/links">
               Back to links
             </a>

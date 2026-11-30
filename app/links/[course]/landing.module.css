@@ -524,3 +524,5 @@
 }
 .doneCourse { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink3); }
 .doneBack { padding: 0 28px; }
+.doneNote { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink3); text-wrap: balance; }
+.doneNote a { color: var(--ink); }

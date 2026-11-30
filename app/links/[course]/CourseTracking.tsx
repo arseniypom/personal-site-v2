@@ -69,7 +69,14 @@ export default function CourseTracking({ course }: { course: string }) {
       const { cta, tier, price } = el.dataset;
       const props = { ...base(), cta, tier, price, max_scroll_percent: maxPct };
       posthog.capture('course_cta_clicked', props);
-      if (tier) posthog.capture('course_checkout_started', props);
+      // Stripe links: pass the PostHog id so the webhook's purchase_completed joins this visitor's funnel.
+      const link = el instanceof HTMLAnchorElement && el.href.startsWith('https://buy.stripe.com/') ? el : null;
+      if (link) {
+        const url = new URL(link.href);
+        url.searchParams.set('client_reference_id', posthog.get_distinct_id().replace(/[^\w-]/g, '').slice(0, 200));
+        link.href = url.toString();
+      }
+      if (tier || link) posthog.capture('course_checkout_started', props);
     };
     document.addEventListener('click', onClick);
     cleanups.push(() => document.removeEventListener('click', onClick));
