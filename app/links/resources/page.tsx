@@ -1,0 +1,61 @@
+import type { Metadata, Viewport } from 'next';
+import { LinkCard, iconProps } from '../LinkCard';
+import styles from '../links.module.css';
+
+const title = 'Free guides and resources';
+const description = 'Claude setup guides, project ideas and an AI model tier list.';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/links/resources' },
+};
+export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
+
+const resources = [
+  {
+    title: 'Level up your Claude',
+    sub: 'Set up eight Claude features with ready-to-copy prompts',
+    href: '/claude-at-100',
+  },
+  {
+    title: '5 levels of Claude skills',
+    sub: 'Teach Claude to do a task your way, with a prompt for each level',
+    href: '/skills',
+  },
+  {
+    title: 'Prepare your setup for Opus 5.6',
+    sub: 'Audit your instructions in Claude Desktop and Claude Code',
+    href: '/prompt-audit',
+  },
+  {
+    title: 'You could build this',
+    sub: 'Small projects people built with AI for work and home',
+    href: '/ai-beginner-projects',
+  },
+  {
+    title: 'AI Model Tier List',
+    sub: 'Compare OpenAI and Anthropic models by intelligence and cost',
+    href: '/ai-models',
+  },
+];
+
+export default function ResourcesPage() {
+  return (
+    <main className={styles.page}>
+      <header>
+        <a className={styles.back} href="/links">
+          <svg {...iconProps} width={16} height={16}>
+            <path d="m14 18-6-6 6-6M8 12h12" />
+          </svg>
+          Back to links
+        </a>
+        <h1 className={styles.name}>{title}</h1>
+      </header>
+
+      <ul className={styles.list}>
+        {resources.map((resource) => <LinkCard key={resource.href} {...resource} />)}
+      </ul>
+    </main>
+  );
+}
