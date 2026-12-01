@@ -3,7 +3,7 @@ import { LinkCard, iconProps } from '../LinkCard';
 import styles from '../links.module.css';
 
 const title = 'Free guides and resources';
-const description = 'Claude setup guides, project ideas, an AI watchlist and a model tier list.';
+const description = 'Free guides, tool recommendations, project ideas and an AI watchlist.';
 
 export const metadata: Metadata = {
   title,
@@ -13,6 +13,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
 
 const resources = [
+  {
+    title: 'My AI Editing Shortlist',
+    sub: 'My picks for editing Reels, TikToks and Shorts',
+    href: '/ai-editing-tools',
+  },
   {
     title: 'The 2027 AI Watchlist',
     sub: '7 videos to help you think, learn and work better with AI',
