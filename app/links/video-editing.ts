@@ -10,8 +10,8 @@ export type ProductPage = {
   meta?: string;
   /** Label of every button that scrolls to the price. */
   cta: string;
-  /** One line under the Finder window. */
-  filesCaption: string;
+  /** Heading and one line above the Finder window. */
+  files: { title: string; sub: string };
   proof: {
     title: string;
     stats: { value: string; label: string }[];
@@ -23,14 +23,14 @@ export type ProductPage = {
   steps: { title: string; items: { title: string; text: string }[] };
   inside: {
     title: string;
-    sub: string;
     pages: { src: string; alt: string }[];
+    /** Last preview: blurred page with "+N pages" on top. */
+    more: { src: string; count: number };
     guide: { title: string; items: string[] };
     kit: { title: string; items: string[] };
   };
   editors: {
     title: string;
-    sub: string;
     items: { name: string; icon: string; price: string; runsOn: string; bestFor: string }[];
     levels: { name: string; text: string }[];
   };
@@ -63,14 +63,17 @@ const CHECKOUT_LIVE = 'https://buy.stripe.com/6oU6oH4NM0abdPxgZ0afS04';
 const CHECKOUT_TEST = 'https://buy.stripe.com/test_6oU6oH4NM0abdPxgZ0afS04';
 
 export const videoEditing: ProductPage = {
-  eyebrow: 'Guide + kit for Claude Code',
+  eyebrow: 'For Reels, TikTok and Shorts',
   headline: `The editing system behind ==${VIEWS} views== in ${VIEWS_PERIOD}`,
-  sub: 'Claude edits every reel I post in about 15 minutes, so I can post every day. Now it can edit yours.',
+  sub: '[[claude]]Claude edits every reel I post in about 15 minutes, so I can post every day. Now it can edit yours.',
   cta: 'Get it for $29',
-  filesCaption: 'Everything you download. Click a folder to look inside.',
+  files: {
+    title: 'Exactly what you get',
+    sub: 'The 19-page guide and 140+ files, ready to hand to Claude. Open any folder to look inside.',
+  },
 
   proof: {
-    title: 'One real reel, from raw to posted, all done by Claude',
+    title: 'From raw to ready‑to‑post, all done by [[claude]]Claude', // non-breaking hyphens
     stats: [
       { value: '5:20', label: 'raw footage' },
       { value: '1:03', label: 'finished reel' },
@@ -88,9 +91,9 @@ export const videoEditing: ProductPage = {
   forYou: {
     title: 'Made for you if',
     items: [
-      { lead: 'You film talking-head reels on your phone', rest: 'and editing takes you hours.' },
-      { lead: 'You’ve never edited a video,', rest: 'or you edit and want to stop doing the boring part.' },
-      { lead: 'You want your reels to look like yours,', rest: 'not like a template.' },
+      { lead: 'You want your account to grow,', rest: 'and you know that means posting a lot.' },
+      { lead: 'Editing eats your week,', rest: 'and an editor costs more than you make from content.' },
+      { lead: 'You want to look like a real brand,', rest: 'not cheap AI slop.' },
     ],
     notFor:
       'Not for you if you want one button that posts a finished video without checking. I tested that kind of autopilot, and the guide explains why I don’t use it.',
@@ -116,12 +119,12 @@ export const videoEditing: ProductPage = {
 
   inside: {
     title: 'What’s inside',
-    sub: 'A guide you read once and a folder you hand to Claude.',
     pages: [
       { src: `${IMG}/page-01.jpg`, alt: 'Guide cover: Edit reels with AI' },
       { src: `${IMG}/page-03.jpg`, alt: 'Page 3: let Claude set it up' },
       { src: `${IMG}/page-09.jpg`, alt: 'Page 9: pick your editor' },
     ],
+    more: { src: `${IMG}/page-13.jpg`, count: 16 },
     guide: {
       title: 'The guide · 19 pages',
       items: [
@@ -148,7 +151,6 @@ export const videoEditing: ProductPage = {
 
   editors: {
     title: 'Works in your editor',
-    sub: 'The skill does the editing. The editor is where you watch the result and fix things by hand.',
     items: [
       {
         name: 'Edits',

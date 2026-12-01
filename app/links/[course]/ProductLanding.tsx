@@ -20,15 +20,17 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
   const buy = l.offer.checkoutUrl || '#get';
 
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.airy}`}>
       <CourseTracking course={course.slug} />
       <header className={s.bar}>
-        <a className={s.back} href="/links" aria-label="Back">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {/* Back to the /links hub, labelled so it doesn't read as "back to this product" */}
+        <a className={p.backLink} href="/links" data-cta="back_links">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M15 18l-6-6 6-6" />
           </svg>
+          Links
         </a>
-        <span className={s.barTitle}>{course.title}</span>
+        <span className={p.barSpacer} />
         <a className={s.barCta} href={buy} data-cta="header">
           {l.cta}
         </a>
@@ -40,7 +42,9 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
           <h1 className={s.h1}>
             <Marked text={l.headline} />
           </h1>
-          <p className={s.sub}>{l.sub}</p>
+          <p className={s.sub}>
+            <Marked text={l.sub} />
+          </p>
           <div className={s.heroCtas}>
             <a className={s.cta} href={buy} data-cta="hero">
               {l.cta}
@@ -54,8 +58,11 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
 
         {/* The download itself, as it looks on the buyer's Mac */}
         <section className={p.files} data-section="files">
+          <div className={p.filesHead}>
+            <h2 className={s.h2big}>{l.files.title}</h2>
+            <p className={s.hint}>{l.files.sub}</p>
+          </div>
           <FinderWindow />
-          <p className={p.caption}>{l.filesCaption}</p>
         </section>
 
         <section className={s.pains} data-section="for_you">
@@ -74,7 +81,9 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
 
         <section data-section="proof">
           <div className={s.sectionHead}>
-            <h2 className={s.h2big}>{l.proof.title}</h2>
+            <h2 className={s.h2big}>
+              <Marked text={l.proof.title} />
+            </h2>
           </div>
           <ul className={p.stats}>
             {l.proof.stats.map((st) => (
@@ -110,7 +119,7 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
           <div className={s.sectionHead}>
             <h2 className={s.h2big}>{l.steps.title}</h2>
           </div>
-          <ol className={s.levels}>
+          <ol className={`${s.levels} ${p.steps}`}>
             {l.steps.items.map((st, i) => (
               <li key={st.title} className={s.level}>
                 <span className={s.levelNum} style={{ background: STEP_COLORS[i % 4][0], color: STEP_COLORS[i % 4][1] }}>
@@ -128,7 +137,6 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
         <section id="inside" className={p.inside} data-section="inside">
           <div className={s.sectionHead}>
             <h2 className={s.h2big}>{l.inside.title}</h2>
-            <p className={s.hint}>{l.inside.sub}</p>
           </div>
           <ul className={p.pages}>
             {l.inside.pages.map((pg) => (
@@ -137,6 +145,11 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
                 <img src={pg.src} alt={pg.alt} loading="lazy" />
               </li>
             ))}
+            <li className={p.more}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={l.inside.more.src} alt="" loading="lazy" />
+              <span>+{l.inside.more.count} pages</span>
+            </li>
           </ul>
           <div className={p.lists}>
             {[l.inside.guide, l.inside.kit].map((g) => (
@@ -155,7 +168,6 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
         <section data-section="editors">
           <div className={s.sectionHead}>
             <h2 className={s.h2big}>{l.editors.title}</h2>
-            <p className={s.hint}>{l.editors.sub}</p>
           </div>
           <ul className={p.editors}>
             {l.editors.items.map((e) => (
@@ -225,7 +237,7 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
           <p className={s.terms}>{l.offer.terms}</p>
         </section>
 
-        <section className={s.faqWrap} data-section="faq">
+        <section className={`${s.faqWrap} ${p.faq}`} data-section="faq">
           <h2 className={s.h2big}>Questions</h2>
           <div className={s.faq}>
             {l.faq.map((f) => (

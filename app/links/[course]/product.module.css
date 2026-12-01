@@ -1,20 +1,13 @@
 /* Extra blocks for ProductLanding (on top of landing.module.css, same tokens via .page vars).
    Visuals stay quiet: warm band tiles, hairline white cards, real screenshots. */
 
-/* Finder window right under the hero, closer than the usual section gap */
-.files { margin-top: 48px !important; }
-.caption {
-  margin: 22px auto 0;
-  max-width: 30em;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--ink3);
-  text-align: center;
-  text-wrap: balance;
-}
+/* "Exactly what you get": heading + the Finder window, a bit closer to the hero than other sections */
+.files { margin-top: 96px !important; }
+.filesHead { margin: 0 auto 36px; max-width: 34em; text-align: center; }
+.filesHead p { margin-left: auto; margin-right: auto; text-wrap: balance; }
 
 .notFor {
-  margin: 28px 0 0;
+  margin: 36px 0 0;
   padding-top: 22px;
   border-top: 1px solid var(--line);
   font-size: 16px;
@@ -51,7 +44,7 @@
   line-height: 1.4;
   color: var(--ink2);
 }
-.figure { margin: 20px 0 0; }
+.figure { margin: 28px 0 0; }
 .figure figcaption {
   margin-top: 12px;
   font-size: 14px;
@@ -93,8 +86,8 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 .pages img {
   display: block;
@@ -107,7 +100,7 @@
   box-shadow: 0 0 0 1px var(--line), 0 6px 18px -10px rgba(26, 24, 22, 0.25);
 }
 .lists {
-  margin-top: 40px;
+  margin-top: 56px;
   display: grid;
   gap: 36px;
 }
@@ -205,14 +198,15 @@
 }
 
 @media (min-width: 760px) {
-  .files { margin-top: 72px !important; }
+  .files { margin-top: 136px !important; }
+  .filesHead { margin-bottom: 48px; }
   .stats { grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .stats li { padding: 24px 24px 26px; }
   .stats b { font-size: 44px; }
-  .figure { margin-top: 24px; }
+  .figure { margin-top: 32px; }
   .frames { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .pages { gap: 16px; max-width: 760px; }
-  .lists { grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+  .pages { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lists { grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 72px; }
   .editors { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .editors li { grid-template-columns: 1fr; padding: 28px; }
   .editors li > :not(.editorIcon) { grid-column: 1; }
@@ -220,3 +214,48 @@
   .levels { grid-template-columns: 1fr 1fr; gap: 12px; }
   ul.stats2 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Last page preview: blurred, with how many more pages there are */
+.more { position: relative; overflow: hidden; border-radius: 10px; }
+.more img { filter: blur(6px); transform: scale(1.06); }
+.more span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(251, 247, 241, 0.45);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* FAQ centred on wide screens */
+.faq { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
+
+@media (min-width: 760px) {
+  .more span { font-size: 26px; }
+  /* Three steps in one row instead of a 2 + 1 grid */
+  ol.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; padding: 16px 40px; }
+  ol.steps > li { flex-direction: column; gap: 16px; padding: 24px 0; border-bottom: 0; }
+}
+
+/* Top bar: labelled back link to /links instead of arrow + product name */
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 12px 0 6px;
+  margin-left: -6px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink2);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .backLink:hover { color: var(--ink); background: rgba(26, 24, 22, 0.05); }
+}
+.barSpacer { flex: 1; }

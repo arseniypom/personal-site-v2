@@ -6,7 +6,7 @@
   --f-dim: #86868b;
   display: flex;
   width: 100%;
-  max-width: 880px;
+  max-width: 640px;
   margin: 0 auto;
   border-radius: 14px;
   overflow: hidden;
@@ -25,8 +25,8 @@
 .sidebar {
   display: none;
   flex: none;
-  width: 176px;
-  padding: 16px 10px;
+  width: 136px;
+  padding: 14px 8px;
   background: #f4f2ef;
   border-right: 1px solid var(--f-line);
 }
@@ -67,10 +67,10 @@
   padding: 18px 12px;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: start;
   gap: 8px 4px;
-  height: 300px;
+  height: 268px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -145,7 +145,7 @@ button.item:focus-visible { outline: 2px solid #3f9be8; outline-offset: -2px; }
 .pathSep { margin: 0 6px; color: #b0b0b5; }
 
 @media (max-width: 639px) {
-  .grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); height: 320px; }
+  .grid { height: 280px; }
 }
 @media (min-width: 640px) {
   .views { display: flex; }

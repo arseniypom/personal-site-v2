@@ -18,17 +18,40 @@ export function UkFlag() {
   );
 }
 
-/** Renders ==word== segments with the yellow marker. */
+/** Inline [[claude]] token: the Claude app icon, sized to the surrounding text. */
+function WithIcons({ text }: { text: string }) {
+  return (
+    <>
+      {text.split('[[claude]]').map((part, i) => {
+        if (i === 0) return <span key={i}>{part}</span>;
+        // Keep the icon and the word after it on one line.
+        const [, word = '', rest = ''] = part.match(/^(\S*)([\s\S]*)$/) ?? [];
+        return (
+          <span key={i}>
+            <span className={s.nowrap}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={s.inlineIcon} src="/video-editing/claude-icon.jpg" alt="" aria-hidden />
+              {word}
+            </span>
+            {rest}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/** Renders ==word== segments with the yellow marker (and [[claude]] icons). */
 export function Marked({ text }: { text: string }) {
   return (
     <>
       {text.split('==').map((part, i) =>
         i % 2 ? (
           <mark key={i} className={s.mark}>
-            {part}
+            <WithIcons text={part} />
           </mark>
         ) : (
-          part
+          <WithIcons key={i} text={part} />
         ),
       )}
     </>

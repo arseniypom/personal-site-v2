@@ -527,3 +527,28 @@
 .doneBack { padding: 0 28px; }
 .doneNote { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink3); text-wrap: balance; }
 .doneNote a { color: var(--ink); }
+
+/* More air: used by ProductLanding only (the course landing keeps the tighter rhythm). */
+.page.airy { --gap: 120px; }
+.airy .hero { padding-top: 72px; }
+.airy .sectionHead { margin-bottom: 32px; }
+.airy .painList { gap: 24px; }
+.airy .level { padding: 20px 0; }
+.airy .faq summary { padding-top: 24px; padding-bottom: 24px; }
+@media (min-width: 760px) {
+  .page.airy { --gap: 168px; }
+  .airy .hero { padding-top: 128px; }
+  .airy .sectionHead { margin-bottom: 44px; }
+  .airy .painList { gap: 28px; }
+}
+
+/* Claude app icon inline with text ([[claude]] in copy) */
+.inlineIcon {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.28em 0 0.02em;
+  border-radius: 0.24em;
+  vertical-align: -0.17em;
+}
+.nowrap { white-space: nowrap; }
