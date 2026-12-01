@@ -93,8 +93,8 @@
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 .pages img {
   display: block;
@@ -211,7 +211,7 @@
   .stats b { font-size: 44px; }
   .figure { margin-top: 24px; }
   .frames { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .pages { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pages { gap: 16px; max-width: 760px; }
   .lists { grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
   .editors { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .editors li { grid-template-columns: 1fr; padding: 28px; }

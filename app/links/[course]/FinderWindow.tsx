@@ -4,32 +4,15 @@ import { useState } from 'react';
 import { kitTree, type KitNode } from './kitTree';
 import f from './finder.module.css';
 
-// A light macOS Finder window in list view, showing the real download: the PDF and the kit.
-// Folders open and close like in Finder. Data: kitTree.ts (generated from the kit folder).
+// A light macOS Finder window in icon view, showing the real download: the PDF and the kit.
+// Clicking a folder opens it, the back arrow and the path bar go up. Data: kitTree.ts (from the zip).
 
-const KINDS: Record<string, string> = {
-  pdf: 'PDF document',
-  md: 'Markdown',
-  py: 'Python script',
-  html: 'HTML document',
-  json: 'JSON',
-  mjs: 'JavaScript',
-  ts: 'TypeScript',
-  tsx: 'TypeScript',
-  png: 'PNG image',
-  jpg: 'JPEG image',
-  svg: 'SVG image',
-  mp4: 'MPEG-4 movie',
-  ttf: 'TrueType font',
-  txt: 'Plain text',
-};
-const ext = (name: string) => name.split('.').pop()!.toLowerCase();
-const kindOf = (n: KitNode) => (n.c ? 'Folder' : (KINDS[ext(n.n)] ?? 'Document'));
+const ext = (name: string) => (name.includes('.') ? name.split('.').pop()!.toLowerCase() : '');
 
-const FolderIcon = () => (
-  <svg className={f.icon} viewBox="0 0 20 16" aria-hidden>
-    <path d="M1 3.2C1 2 2 1 3.2 1h4.2c.6 0 1.1.2 1.5.6L10.3 3h6.5C18 3 19 4 19 5.2V13a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#3f9be8" />
-    <path d="M1 5.7C1 4.8 1.7 4 2.6 4h14.8c.9 0 1.6.8 1.6 1.7V13a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#74bdf7" />
+const FolderIcon = ({ className }: { className: string }) => (
+  <svg className={className} viewBox="0 0 64 52" aria-hidden>
+    <path d="M3 9a5 5 0 0 1 5-5h15.5a5 5 0 0 1 3.6 1.5L31 9.5h25a5 5 0 0 1 5 5V44a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#3f9be8" />
+    <path d="M3 17a4 4 0 0 1 4-4h50a4 4 0 0 1 4 4v27a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#74bdf7" />
   </svg>
 );
 
@@ -41,13 +24,13 @@ function FileIcon({ name }: { name: string }) {
   }
   const lines = e === 'md' || e === 'txt';
   return (
-    <svg className={f.icon} viewBox="0 0 20 20" aria-hidden>
-      <path d="M4.5 1.5h7.5l4 4v12a1 1 0 0 1-1 1h-10.5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z" fill="#fff" stroke="#c9c6c2" />
-      <path d="M12 1.5v3a1 1 0 0 0 1 1h3" fill="none" stroke="#c9c6c2" />
+    <svg className={f.fileIcon} viewBox="0 0 48 60" aria-hidden>
+      <path d="M6 2h25l13 13v41a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#cfccc8" strokeWidth="1.5" />
+      <path d="M31 2v11a2 2 0 0 0 2 2h11" fill="#f4f2ef" stroke="#cfccc8" strokeWidth="1.5" />
       {lines ? (
-        <path d="M6.5 9h7M6.5 11.5h7M6.5 14h5" stroke="#d6d3cf" strokeWidth="1" />
+        <path d="M12 26h24M12 32h24M12 38h24M12 44h16" stroke="#dcd9d5" strokeWidth="2" />
       ) : (
-        <text x="10" y="14.6" textAnchor="middle" fontSize="4.6" fontWeight="700" fill="#8f8780">
+        <text x="24" y="44" textAnchor="middle" fontSize="10" fontWeight="700" fill="#8f8780">
           {e.toUpperCase().slice(0, 4)}
         </text>
       )}
@@ -55,33 +38,15 @@ function FileIcon({ name }: { name: string }) {
   );
 }
 
-const Chevron = ({ open }: { open: boolean }) => (
-  <svg className={`${f.chev} ${open ? f.chevOpen : ''}`} viewBox="0 0 10 10" aria-hidden>
-    <path d="M3.5 2l3 3-3 3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-type Row = { node: KitNode; path: string; depth: number };
-function visibleRows(nodes: KitNode[], open: Set<string>, depth = 0, prefix = ''): Row[] {
-  return nodes.flatMap((node) => {
-    const path = prefix + node.n;
-    const row = { node, path, depth };
-    return node.c && open.has(path) ? [row, ...visibleRows(node.c, open, depth + 1, path + '/')] : [row];
-  });
-}
-
 const SIDEBAR = ['AirDrop', 'Recents', 'Applications', 'Desktop', 'Documents', 'Downloads'];
+const ROOT = 'AI Editing System';
 
 export default function FinderWindow() {
-  const [open, setOpen] = useState(() => new Set(['ai-editing-kit', 'ai-editing-kit/style']));
-  const toggle = (path: string) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(path)) next.delete(path);
-      else next.add(path);
-      return next;
-    });
-  const rows = visibleRows(kitTree, open);
+  // Path of opened folder names below the root.
+  const [path, setPath] = useState<string[]>([]);
+  const items = path.reduce<KitNode[]>((nodes, name) => nodes.find((n) => n.n === name)?.c ?? [], kitTree);
+  const title = path.length ? path[path.length - 1] : ROOT;
+  const crumbs = ['Downloads', ROOT, ...path];
 
   return (
     <div className={f.window} aria-label="Contents of the download: AI Editing System folder">
@@ -109,23 +74,31 @@ export default function FinderWindow() {
             <i style={{ background: '#febc2e' }} />
             <i style={{ background: '#28c840' }} />
           </div>
-          <span className={f.nav} aria-hidden>
-            <svg viewBox="0 0 16 16">
-              <path d="M10 3.5L5.5 8l4.5 4.5" />
-            </svg>
-            <svg viewBox="0 0 16 16" className={f.navOff}>
+          <span className={f.nav}>
+            <button
+              type="button"
+              className={f.navBtn}
+              disabled={!path.length}
+              onClick={() => setPath((p) => p.slice(0, -1))}
+              aria-label="Back"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden>
+                <path d="M10 3.5L5.5 8l4.5 4.5" />
+              </svg>
+            </button>
+            <svg viewBox="0 0 16 16" className={f.navOff} aria-hidden>
               <path d="M6 3.5L10.5 8 6 12.5" />
             </svg>
           </span>
-          <span className={f.title}>AI Editing System</span>
+          <span className={f.title}>{title}</span>
           <span className={f.views} aria-hidden>
-            <svg viewBox="0 0 16 16">
+            <svg viewBox="0 0 16 16" className={f.viewOn}>
               <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
               <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
               <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
               <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
             </svg>
-            <svg viewBox="0 0 16 16" className={f.viewOn}>
+            <svg viewBox="0 0 16 16">
               <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
             </svg>
             <svg viewBox="0 0 16 16">
@@ -139,49 +112,43 @@ export default function FinderWindow() {
           </svg>
         </div>
 
-        <div className={f.head} aria-hidden>
-          <span>Name</span>
-          <span className={f.size}>Size</span>
-          <span className={f.kind}>Kind</span>
-        </div>
-
-        <ul className={f.list} role="tree">
-          {rows.map(({ node, path, depth }) => {
-            const isOpen = open.has(path);
-            const name = (
-              <span className={f.name} style={{ paddingLeft: depth * 18 }}>
-                <span className={f.chevSlot}>{node.c && <Chevron open={isOpen} />}</span>
-                {node.c ? <FolderIcon /> : <FileIcon name={node.n} />}
-                <span className={f.label}>{node.n}</span>
-              </span>
-            );
-            const cells = (
-              <>
-                {name}
-                <span className={f.size}>{node.s ?? '--'}</span>
-                <span className={f.kind}>{kindOf(node)}</span>
-              </>
-            );
-            return (
-              <li key={path} role="treeitem" aria-expanded={node.c ? isOpen : undefined}>
-                {node.c ? (
-                  <button type="button" className={f.row} onClick={() => toggle(path)}>
-                    {cells}
-                  </button>
-                ) : (
-                  <div className={f.row}>{cells}</div>
-                )}
-              </li>
-            );
-          })}
+        <ul className={`${f.grid} ${path.length ? '' : f.gridRoot}`}>
+          {items.map((node) => (
+            <li key={node.n}>
+              {node.c ? (
+                <button type="button" className={f.item} onClick={() => setPath((p) => [...p, node.n])}>
+                  <span className={f.iconBox}>
+                    <FolderIcon className={f.folderIcon} />
+                  </span>
+                  <span className={f.label}>{node.n}</span>
+                </button>
+              ) : (
+                <div className={f.item}>
+                  <span className={f.iconBox}>
+                    <FileIcon name={node.n} />
+                  </span>
+                  <span className={f.label}>{node.n}</span>
+                </div>
+              )}
+            </li>
+          ))}
         </ul>
 
-        <div className={f.path} aria-hidden>
-          <FolderIcon />
-          Downloads
-          <span className={f.pathSep}>›</span>
-          <FolderIcon />
-          AI Editing System
+        <div className={f.path}>
+          {crumbs.map((c, i) => (
+            <span key={i} className={f.crumb}>
+              {i > 0 && <span className={f.pathSep}>›</span>}
+              <button
+                type="button"
+                className={f.crumbBtn}
+                disabled={i === 0 || i === crumbs.length - 1}
+                onClick={() => setPath((p) => p.slice(0, i - 1))}
+              >
+                <FolderIcon className={f.crumbIcon} />
+                {c}
+              </button>
+            </span>
+          ))}
         </div>
       </div>
     </div>

@@ -63,19 +63,19 @@ export const videoEditing: ProductPage = {
   sub: 'The system I use for every reel on @ask.arsenii, in the editor you choose.',
   meta: 'One-time payment · 19-page PDF + kit folder · Mac or Windows',
   cta: 'Get it for $29',
-  filesCaption: 'Everything you download. Open the kit in Claude, attach the PDF, and Claude sets it up with you.',
+  filesCaption: 'Everything you download. Click a folder to look inside.',
 
   proof: {
-    title: 'One real reel, from raw to posted',
+    title: 'One real reel, from raw to posted, all done by Claude',
     stats: [
-      { value: '5:20', label: 'raw footage, with all my retakes' },
+      { value: '5:20', label: 'raw footage' },
       { value: '1:03', label: 'finished reel' },
       { value: '3+ h', label: 'my time per reel before AI' },
       { value: '20 min', label: 'my attention per reel now' },
     ],
     timeline: {
       src: `${IMG}/fcp-timeline-13.jpg`,
-      caption: 'The timeline Claude built for this reel in Final Cut Pro: cut-outs, captions, graphics, video, voice, sounds.',
+      caption: 'The timeline Claude built for this reel: cut-outs, captions, graphics, video, voice, sounds.',
     },
     frames: [1, 2, 3, 4, 5, 6].map((n) => `${IMG}/reel13-${n}.jpg`),
     reelUrl: 'https://www.instagram.com/reels/DgP4FHkAlPN/',
@@ -97,11 +97,7 @@ export const videoEditing: ProductPage = {
     items: [
       {
         title: 'Set up once',
-        text: 'Open Claude, attach the PDF and send one prompt. Claude installs the tools and the editing skill, then connects your editor. About 30 minutes.',
-      },
-      {
-        title: 'Record',
-        text: 'Talk to your phone. Retakes are fine: Claude keeps the best take of every sentence.',
+        text: 'Open Claude, attach the PDF and send one prompt. Claude installs the tools and the editing skill, then connects your editor. About 15 minutes.',
       },
       {
         title: 'Claude edits in stages',
@@ -109,7 +105,7 @@ export const videoEditing: ProductPage = {
       },
       {
         title: 'Give notes and post',
-        text: '“Hold this 2 seconds longer.” Claude fixes it, and the notes you repeat become rules for the next reel.',
+        text: '“That joke didn’t land, cut it.” Claude fixes it, and the notes you repeat become rules for the next reel.',
       },
     ],
   },
@@ -121,7 +117,6 @@ export const videoEditing: ProductPage = {
       { src: `${IMG}/page-01.jpg`, alt: 'Guide cover: Edit reels with AI' },
       { src: `${IMG}/page-03.jpg`, alt: 'Page 3: let Claude set it up' },
       { src: `${IMG}/page-09.jpg`, alt: 'Page 9: pick your editor' },
-      { src: `${IMG}/page-13.jpg`, alt: 'Page 13: AI edits in stages' },
     ],
     guide: {
       title: 'The guide · 19 pages',
@@ -138,7 +133,8 @@ export const videoEditing: ProductPage = {
     kit: {
       title: 'The kit folder',
       items: [
-        'My editing skill: 7 stages, stops and 30 scripts',
+        'My editing skill: 7 stages, stops and 35 scripts',
+        'A tested playbook for Edits for Mac, so Claude edits your project live in the app',
         '4 ready styles (dark, split panel, minimal, dialogue) and a blank template',
         'Every prompt from the guide in one file',
         'My Remotion graphics code and a free font, for Level 2',
@@ -195,7 +191,8 @@ export const videoEditing: ProductPage = {
     priceNote: 'one-time',
     features: [
       '19-page guide (PDF)',
-      'My editing skill with 30 scripts',
+      'My editing skill with 35 scripts',
+      'A tested playbook for Edits for Mac',
       '4 ready styles and a blank template',
       'Every prompt in one file',
       'Remotion graphics code and a free font',
@@ -211,7 +208,7 @@ export const videoEditing: ProductPage = {
     },
     {
       q: 'What do I need?',
-      a: 'A paid Claude plan (Pro or higher, Claude Code is included), a Mac or Windows computer, a phone that films in 1080p and about 30 minutes for the first setup.',
+      a: 'A paid Claude plan (Pro or higher, Claude Code is included), a Mac or Windows computer, a phone that films in 1080p and about 15 minutes for the first setup.',
     },
     {
       q: 'Is there a subscription?',

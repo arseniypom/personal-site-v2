@@ -99,9 +99,8 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
               ))}
             </ul>
             <figcaption>
-              The finished reel, frame by frame.{' '}
               <a href={l.proof.reelUrl} target="_blank" rel="noopener noreferrer" data-cta="proof_reel">
-                Watch it on Instagram ↗
+                The finished reel on Instagram ↗
               </a>
             </figcaption>
           </figure>
