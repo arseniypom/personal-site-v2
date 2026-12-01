@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { kitTree, type KitNode } from './kitTree';
 import f from './finder.module.css';
 
-// A light macOS Finder window in icon view, showing the real download: the PDF and the kit.
+// A light macOS Finder window in icon view, showing the real download. The top level shows the guide
+// PDF next to the kit's contents (the ai-editing-kit folder "unpacked"), so the window looks full.
 // Clicking a folder opens it, the back arrow and the path bar go up. Data: kitTree.ts (from the zip).
 
 const ext = (name: string) => (name.includes('.') ? name.split('.').pop()!.toLowerCase() : '');
@@ -40,11 +41,15 @@ function FileIcon({ name }: { name: string }) {
 
 const SIDEBAR = ['AirDrop', 'Recents', 'Applications', 'Desktop', 'Documents', 'Downloads'];
 const ROOT = 'AI Editing System';
+const TOP: KitNode[] = [
+  ...kitTree.filter((n) => !n.c),
+  ...kitTree.filter((n) => n.c).flatMap((n) => n.c ?? []),
+];
 
 export default function FinderWindow() {
   // Path of opened folder names below the root.
   const [path, setPath] = useState<string[]>([]);
-  const items = path.reduce<KitNode[]>((nodes, name) => nodes.find((n) => n.n === name)?.c ?? [], kitTree);
+  const items = path.reduce<KitNode[]>((nodes, name) => nodes.find((n) => n.n === name)?.c ?? [], TOP);
   const title = path.length ? path[path.length - 1] : ROOT;
   const crumbs = ['Downloads', ROOT, ...path];
 
@@ -112,7 +117,7 @@ export default function FinderWindow() {
           </svg>
         </div>
 
-        <ul className={`${f.grid} ${path.length ? '' : f.gridRoot}`}>
+        <ul className={f.grid}>
           {items.map((node) => (
             <li key={node.n}>
               {node.c ? (

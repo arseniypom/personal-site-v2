@@ -114,12 +114,6 @@ button.item:focus-visible { outline: 2px solid #3f9be8; outline-offset: -2px; }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-/* The top level has just the PDF and the kit: show them bigger. */
-.gridRoot { grid-template-columns: repeat(auto-fill, 150px); gap: 12px; padding: 28px 20px; }
-.gridRoot .iconBox { height: 110px; }
-.gridRoot .folderIcon { width: 110px; height: 90px; }
-.gridRoot .pdfIcon { width: 74px; height: 104px; }
-.gridRoot .label { font-size: 13px; }
 
 /* Path bar */
 .path {
@@ -152,7 +146,6 @@ button.item:focus-visible { outline: 2px solid #3f9be8; outline-offset: -2px; }
 
 @media (max-width: 639px) {
   .grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); height: 320px; }
-  .gridRoot { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 640px) {
   .views { display: flex; }

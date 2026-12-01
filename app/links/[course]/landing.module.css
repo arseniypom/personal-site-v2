@@ -105,6 +105,7 @@
   background: linear-gradient(transparent 12%, var(--yellow) 12%, var(--yellow) 92%, transparent 92%);
   padding: 0 0.12em;
   border-radius: 6px;
+  white-space: nowrap;
 }
 .sub {
   margin: 22px 0 0;

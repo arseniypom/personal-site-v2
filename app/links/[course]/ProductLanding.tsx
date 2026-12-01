@@ -49,7 +49,7 @@ export default function ProductLanding({ course, l }: { course: Course; l: Produ
               See what’s inside ↓
             </a>
           </div>
-          <p className={s.meta}>{l.meta}</p>
+          {l.meta && <p className={s.meta}>{l.meta}</p>}
         </section>
 
         {/* The download itself, as it looks on the buyer's Mac */}

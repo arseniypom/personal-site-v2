@@ -6,7 +6,8 @@ export type ProductPage = {
   eyebrow: string;
   headline: string;
   sub: string;
-  meta: string;
+  /** Optional quiet line under the hero buttons. */
+  meta?: string;
   /** Label of every button that scrolls to the price. */
   cta: string;
   /** One line under the Finder window. */
@@ -50,6 +51,10 @@ export type ProductPage = {
 
 const IMG = '/video-editing';
 
+// Proof in the hero: views on @ask.arsenii since the account started. Keep it exactly true.
+const VIEWS = '740K'; // 743.5K on Dec 1: 12 reels + 3 trial reels, rounded down
+const VIEWS_PERIOD = '3 weeks';
+
 // Stripe Payment Link, account "Pomazkov". The live link (Managed Payments on) is used only on the
 // production deploy; elsewhere the test-mode link, which redirects to localhost:3199.
 // Both carry metadata product=video-editing, which the webhook uses to send the download email.
@@ -59,9 +64,8 @@ const CHECKOUT_TEST = 'https://buy.stripe.com/test_6oU6oH4NM0abdPxgZ0afS04';
 
 export const videoEditing: ProductPage = {
   eyebrow: 'Guide + kit for Claude Code',
-  headline: 'Edit reels with ==AI==',
-  sub: 'The system I use for every reel on @ask.arsenii, in the editor you choose.',
-  meta: 'One-time payment · 19-page PDF + kit folder · Mac or Windows',
+  headline: `The editing system behind ==${VIEWS} views== in ${VIEWS_PERIOD}`,
+  sub: 'Claude edits every reel I post in about 15 minutes, so I can post every day. Now it can edit yours.',
   cta: 'Get it for $29',
   filesCaption: 'Everything you download. Click a folder to look inside.',
 
