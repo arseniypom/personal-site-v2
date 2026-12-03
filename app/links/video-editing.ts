@@ -65,7 +65,7 @@ const CHECKOUT_TEST = 'https://buy.stripe.com/test_6oU6oH4NM0abdPxgZ0afS04';
 export const videoEditing: ProductPage = {
   eyebrow: 'For Reels, TikTok and Shorts',
   headline: `The editing system behind ==${VIEWS} views== in ${VIEWS_PERIOD}`,
-  sub: '[[claude]]Claude edits every reel I post in about 15 minutes, so I can post every day. Now it can edit yours.',
+  sub: '[[claude]]Claude edits every reel I post. It takes about 15 minutes of my time, so I can post every day. Now it can edit yours.',
   cta: 'Get it for $29',
   files: {
     title: 'Exactly what you get',
@@ -226,7 +226,7 @@ export const videoEditing: ProductPage = {
     },
     {
       q: 'Why not a one-click tool?',
-      a: 'I tested the most complete autopilot I could find on a real reel: 30 minutes before the first preview, 8 problems and about twice the tokens. Editing in stages takes about the same time, and you steer as it goes.',
+      a: 'I tested the most complete autopilot I could find on a real reel: 30 minutes of waiting for the first preview, then 8 problems to fix, and about twice the tokens. Editing in stages takes about 15 minutes of my active time, half of that wait, and I steer as it goes.',
     },
     {
       q: 'What if I get stuck?',
