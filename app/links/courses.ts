@@ -11,7 +11,7 @@
  * Test card: 4242 4242 4242 4242, any future date, any CVC.
  */
 import { claude7Days, type Landing } from './claude-7-days';
-import { videoEditing, type ProductPage } from './video-editing';
+import { videoEditing, VIEWS, VIEWS_PERIOD, type ProductPage } from './video-editing';
 
 const STRIPE_LIVE = process.env.VERCEL_ENV === 'production';
 const stripeLink = (path: string) => `https://buy.stripe.com/${STRIPE_LIVE ? '' : 'test_'}${path}`;
@@ -22,6 +22,8 @@ export const LAUNCH_BY = 'December 31, 2026';
 export type Course = {
   slug: string;
   title: string;
+  /** Button title on /links, when the product name alone says too little. Defaults to `title`. */
+  buttonTitle?: string;
   /** Short line under the title on the /links button. */
   buttonSub: string;
   subtitle: string;
@@ -75,7 +77,9 @@ export const courses: Course[] = [
     // only feed the old fake-door layout and are kept for the type.
     slug: 'video-editing',
     title: 'AI Editing System',
-    buttonSub: 'Edit your reels with Claude. Guide + kit, $29',
+    // No price here: the button opens the landing, not the checkout.
+    buttonTitle: 'Edit your reels with Claude',
+    buttonSub: `The system behind my ${VIEWS} views in ${VIEWS_PERIOD}`,
     subtitle: 'The system I use for every reel on @ask.arsenii: a 19-page guide and a kit folder you hand to Claude.',
     tone: 'purple',
     listTitle: 'What you’ll learn',

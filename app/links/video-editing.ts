@@ -52,8 +52,8 @@ export type ProductPage = {
 const IMG = '/video-editing';
 
 // Proof in the hero: views on @ask.arsenii since the account started. Keep it exactly true.
-const VIEWS = '740K'; // 743.5K on Dec 1: 12 reels + 3 trial reels, rounded down
-const VIEWS_PERIOD = '3 weeks';
+export const VIEWS = '740K'; // 743.5K on Dec 1: 12 reels + 3 trial reels, rounded down
+export const VIEWS_PERIOD = '3 weeks';
 
 // Stripe Payment Link, account "Pomazkov". The live link (Managed Payments on) is used only on the
 // production deploy; elsewhere the test-mode link, which redirects to localhost:3199.
@@ -78,7 +78,7 @@ export const videoEditing: ProductPage = {
       { value: '5:20', label: 'raw footage' },
       { value: '1:03', label: 'finished reel' },
       { value: '3+ h', label: 'my time per reel before AI' },
-      { value: '20 min', label: 'my attention per reel now' },
+      { value: '15 min', label: 'my attention per reel now' },
     ],
     timeline: {
       src: `${IMG}/fcp-timeline-13.jpg`,
@@ -183,7 +183,7 @@ export const videoEditing: ProductPage = {
   author: {
     hello: 'Hi, I’m Arsenii',
     photo: '/arsenii-course.jpg',
-    text: 'I post reels about AI on @ask.arsenii and edit every one of them with this system. A reel used to take me over 3 hours in the editor. Now it’s ==about 20 minutes== of checking and notes.',
+    text: 'I post reels about AI on @ask.arsenii and edit every one of them with this system. A reel used to take me over 3 hours in the editor. Now it’s ==about 15 minutes== of checking and notes.',
     stats: [
       { value: '8 years', label: 'building software, in Big Tech and AI startups' },
       { value: 'UK Global Talent', label: 'Recognised by the UK for exceptional work in tech', flag: true },

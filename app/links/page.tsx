@@ -72,7 +72,7 @@ export default function LinksPage() {
           <li key={c.slug}>
             <a className={`${styles.link} ${styles.course} ${styles[c.tone]}`} href={`/links/${c.slug}`}>
               <span className={styles.text}>
-                <span className={styles.title}>{c.title}</span>
+                <span className={styles.title}>{c.buttonTitle ?? c.title}</span>
                 <span className={styles.courseSub}>{c.buttonSub}</span>
               </span>
               <svg className={styles.arrow} {...iconProps} width={18} height={18}>
