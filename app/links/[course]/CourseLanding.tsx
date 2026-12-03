@@ -94,7 +94,7 @@ export default function CourseLanding({ course, l }: { course: Course; l: Landin
       <main className={s.main}>
         {/* Hero: one line above, headline, one sentence, one button. */}
         <section className={s.hero} data-section="hero">
-          <p className={s.eyebrow}>{l.eyebrow}</p>
+          {l.eyebrow && <p className={s.eyebrow}>{l.eyebrow}</p>}
           <h1 className={s.h1}>
             <Marked text={l.headline} />
           </h1>

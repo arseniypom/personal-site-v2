@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { courses, getCourse, LAUNCH_BY } from '../../courses';
-import { START_DATE } from '../../claude-7-days';
 import styles from '../course.module.css';
 import light from '../landing.module.css';
 
@@ -50,7 +49,7 @@ export default async function ReservedPage({ params }: Props) {
             <p className={light.text}>
               {c.product
                 ? 'Payment received. The download link for the guide and the kit is on its way to your inbox.'
-                : `Payment received. On ${START_DATE} you’ll get an email with access to the course.`}
+                : 'Payment received. You’ll get an email with access to the course.'}
             </p>
             {c.product && (
               <p className={light.doneNote}>

@@ -16,7 +16,7 @@ export type Tier = {
 
 export type Landing = {
   /** Small line above the headline. */
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   sub: string;
   /** One quiet line under the hero buttons. */
@@ -41,13 +41,11 @@ export type Landing = {
   /** A tier shown as already gone (scarcity anchor), without a button. */
   soldOut?: string;
   tiers: Tier[];
-  /** One line under the plans: payment, access date, extra cost. */
+  /** One line under the plans: payment, access, extra cost. */
   terms: string;
   faq: { q: string; a: string }[];
   close: { title: string; text: string };
 };
-
-export const START_DATE = 'December 7';
 
 // Full-price Stripe Payment Links, account "Pomazkov": live on production, test_ twin elsewhere
 // (test links redirect to localhost:3199, live ones to www.pomazkov.com). Products/links carry
@@ -57,7 +55,6 @@ const STRIPE_LIVE = process.env.VERCEL_ENV === 'production';
 const stripeLink = (path: string) => `https://buy.stripe.com/${STRIPE_LIVE ? '' : 'test_'}${path}`;
 
 export const claude7Days: Landing = {
-  eyebrow: `Starts ${START_DATE}`,
   headline: 'Learn to use Claude ==properly== in 7 days',
   sub: 'Start 2027 knowing what you’re doing, with an AI setup built around your work.',
   meta: 'Video + text · Watch any time · From 30 min a day · No coding',
@@ -73,7 +70,7 @@ export const claude7Days: Landing = {
   ],
 
   levelsTitle: '7 levels, one a day',
-  levelsSub: 'I cut hundreds of guides down to one plan. A new lesson opens every morning, and by ==December 13== you have all of this.',
+  levelsSub: 'I cut hundreds of guides down to one plan. A new lesson opens every morning, and ==in 7 days== you have all of this.',
   levels: [
     { title: 'Set up', text: 'Claude knows your role, your style and your usual tasks.' },
     { title: 'Memory', text: 'Projects keep your files, decisions and preferences between chats.' },
@@ -132,7 +129,7 @@ export const claude7Days: Landing = {
       },
     },
   ],
-  terms: `One payment · Access by email on ${START_DATE} · Claude Pro (about $20 a month) is paid separately`,
+  terms: 'One payment · Access by email · Claude Pro (about $20 a month) is paid separately',
 
   faq: [
     {
@@ -159,6 +156,6 @@ export const claude7Days: Landing = {
 
   close: {
     title: 'Have your AI setup ready before the new year.',
-    text: `7 levels, one a day, from ${START_DATE}.`,
+    text: '7 levels, one a day.',
   },
 };
