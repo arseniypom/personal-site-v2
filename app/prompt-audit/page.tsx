@@ -4,7 +4,6 @@ import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
 import styles from '../claude-at-100/guide.module.css';
 import own from './audit.module.css';
-import { START_DATE } from '../links/claude-7-days';
 
 export const metadata: Metadata = {
   title: 'Prepare your setup for Opus 5.6',
@@ -112,19 +111,6 @@ export default function PromptAuditPage() {
               previewParagraphs={1}
             />
           </Section>
-
-          <aside className={styles.course} aria-label="Course">
-            <div>
-              <p className={styles.courseEyebrow}>Course · Starts {START_DATE}</p>
-              <h2>
-                Learn to use Claude <mark>properly</mark> <span className={styles.courseDuration}>in 7 days</span>
-              </h2>
-              <p>Setup, memory, Skills and automations, one level a day. From 30 minutes a day, no code.</p>
-            </div>
-            <a className={styles.courseCta} href="/links/claude-7-days">
-              See the course
-            </a>
-          </aside>
 
           <Section index={1} subtitle="A built-in command checks every instruction file in your project.">
             <p>

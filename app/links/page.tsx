@@ -3,6 +3,8 @@ import styles from './links.module.css';
 import { courses } from './courses';
 import { LinkCard, iconProps, type LinkItem } from './LinkCard';
 
+const listedCourses = courses.filter((course) => course.slug !== 'claude-7-days');
+
 // Course order is shuffled per request so button position doesn't skew the fake-door test.
 export const dynamic = 'force-dynamic';
 
@@ -52,7 +54,7 @@ const links: LinkItem[] = [
 ];
 
 export default function LinksPage() {
-  const ordered = Math.random() < 0.5 ? courses : [...courses].reverse();
+  const ordered = Math.random() < 0.5 ? listedCourses : [...listedCourses].reverse();
   return (
     <main className={styles.page}>
       <header className={styles.profile}>

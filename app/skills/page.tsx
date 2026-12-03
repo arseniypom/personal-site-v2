@@ -4,7 +4,6 @@ import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
 import styles from '../claude-at-100/guide.module.css';
 import own from './skills.module.css';
-import { START_DATE } from '../links/claude-7-days';
 
 export const metadata: Metadata = {
   title: '5 levels of Claude skills',
@@ -177,19 +176,6 @@ Show me the skill before saving and point out any rule I didn’t actually say.`
               ]}
             />
           </Level>
-
-          <aside className={own.course} aria-label="Course">
-            <div>
-              <p className={own.courseEyebrow}>Course · Starts {START_DATE}</p>
-              <h2>
-                Learn to use Claude <mark>properly</mark> <span className={own.courseDuration}>in 7 days</span>
-              </h2>
-              <p>Setup, memory, Skills and automations, one level a day. From 30 minutes a day, no code.</p>
-            </div>
-            <a className={own.courseCta} href="/links/claude-7-days">
-              See the course
-            </a>
-          </aside>
 
           <Level index={2}>
             <p>Claude picks a skill by its description alone. A good one says what the skill does and the words you use when you need it.</p>

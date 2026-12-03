@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react';
 import type { Metadata, Viewport } from 'next';
 import CopyPrompt from './CopyPrompt';
 import styles from './guide.module.css';
-import { START_DATE } from '../links/claude-7-days';
 
 export const metadata: Metadata = {
   title: 'Level up your Claude',
@@ -187,9 +186,6 @@ const startHere = ['instructions', 'projects', 'connectors', 'skills'];
 /** One colour per feature, deepened so numbers and bars read on the light background. Used for the number in the title and in the contents. */
 const tones = ['#e0a100', '#7c4dff', '#ea6a0a', '#0d9488', '#db2777', '#2563eb', '#65a30d', '#dc2626'];
 
-/** The course promo goes after this many features (after the four quick wins). */
-const promoAfter = 4;
-
 /** Settings path as one quiet line: Settings › Your Claude › Instructions */
 function PathLine({ steps }: { steps: string[] }) {
   return (
@@ -296,22 +292,7 @@ export default function LevelUpClaudePage() {
         </nav>
 
         <div className={styles.features}>
-          {features.slice(0, promoAfter).map((f, i) => <FeatureBlock key={f.id} f={f} index={i} />)}
-
-          <aside className={styles.course} aria-label="Course">
-            <div>
-              <p className={styles.courseEyebrow}>Course · Starts {START_DATE}</p>
-              <h2>
-                Learn to use Claude <mark>properly</mark> <span className={styles.courseDuration}>in 7 days</span>
-              </h2>
-              <p>Setup, memory, Skills and automations, one level a day. From 30 minutes a day, no code.</p>
-            </div>
-            <a className={styles.courseCta} href="/links/claude-7-days">
-              See the course
-            </a>
-          </aside>
-
-          {features.slice(promoAfter).map((f, i) => <FeatureBlock key={f.id} f={f} index={i + promoAfter} />)}
+          {features.map((f, i) => <FeatureBlock key={f.id} f={f} index={i} />)}
         </div>
 
 
