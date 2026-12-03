@@ -56,6 +56,8 @@
 .kindName { margin: 0; font-size: 17px; font-weight: 600; color: var(--tone); }
 .kindExample { margin: 0; font-size: 15px; line-height: 1.5; color: #4a433e; }
 
+.editingOffer { align-self: center; width: min(100%, 900px); margin-bottom: 64px; }
+
 /* Skill + connector + schedule = agent */
 .formula { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .term {
@@ -96,6 +98,7 @@
   .name { font-size: 17px; }
   .compare { grid-template-columns: 1fr; }
   .card, .kind { padding: 14px 18px 16px; border-radius: 20px; }
+  .editingOffer { margin-bottom: 40px; }
   .formula { gap: 6px; }
   .term { padding: 10px 14px; border-radius: 16px; }
   .term strong { font-size: 16px; }

@@ -1,4 +1,5 @@
 import ResourcesBackLink from '../../components/ResourcesBackLink';
+import EditingSystemBanner from '../../components/EditingSystemBanner';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
@@ -241,6 +242,8 @@ Recommend for each: install, install with changes, or skip.`}
 Remove what doesn’t apply to me and show me the differences.`}
             />
           </Level>
+
+          <EditingSystemBanner className={own.editingOffer} title="My complete AI editing system" compact />
 
           <Level index={4}>
             <p>Most “agents” people build are three parts you can add to the Claude you already use:</p>

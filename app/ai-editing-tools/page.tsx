@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Image from 'next/image';
 import ResourcesBackLink from '../../components/ResourcesBackLink';
-import { DocumentIcon, FolderIcon } from '../links/[course]/KitIcons';
+import EditingSystemBanner from '../../components/EditingSystemBanner';
 import landing from '../links/[course]/landing.module.css';
 import styles from './tools.module.css';
 
@@ -153,48 +153,7 @@ export default function EditingToolsPage() {
           </tbody>
         </table>
 
-        <section className={`${landing.close} ${styles.offer}`} aria-labelledby="system-heading">
-          <div className={styles.offerCopy}>
-            <h2 id="system-heading">My complete editing system</h2>
-            <p>The guide and 140+ files behind every reel I edit with Claude.</p>
-          </div>
-          <div className={styles.kitPreview} role="img" aria-label="PDF guide, editing skill, prompts, style files and Remotion graphics">
-            <div className={styles.kitStack}>
-              <div className={styles.kitItem}>
-                <FolderIcon className={styles.kitFolder} />
-                <span>Editing skill</span>
-              </div>
-              <div className={styles.kitItem}>
-                <DocumentIcon extension="md" className={styles.kitDocument} />
-                <span>prompts.md</span>
-              </div>
-            </div>
-            <div className={styles.kitItem}>
-              <Image
-                className={styles.offerCover}
-                src={`${imagePath}/page-01.jpg`}
-                alt=""
-                width={536}
-                height={760}
-                sizes="(max-width: 680px) 122px, 148px"
-              />
-              <span>PDF guide</span>
-            </div>
-            <div className={styles.kitStack}>
-              <div className={styles.kitItem}>
-                <FolderIcon className={styles.kitFolder} />
-                <span>Style files</span>
-              </div>
-              <div className={styles.kitItem}>
-                <FolderIcon className={styles.kitFolder} />
-                <span>Remotion</span>
-              </div>
-            </div>
-          </div>
-          <a className={`${landing.cta} ${styles.offerCta}`} href="/links/video-editing">
-            Get the full system <span aria-hidden="true">→</span>
-          </a>
-        </section>
+        <EditingSystemBanner className={styles.offer} />
       </main>
     </div>
   );
