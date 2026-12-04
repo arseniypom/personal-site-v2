@@ -8,7 +8,6 @@ export default function Home() {
         </div>
         <nav className="site-nav">
           <a href="/ai-models">AI tier list</a>
-          <a href="/ai-beginner-projects">AI project ideas</a>
         </nav>
       </header>
 

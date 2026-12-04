@@ -1,27 +1,12 @@
-/* /ai-beginner-projects — palette and shapes follow the landing page. */
+/* /ai-beginner-projects — light warm theme; header, title and footer come from the shared guide styles. */
 .page {
   max-width: 1180px;
   margin: 0 auto;
   padding: 40px 28px 64px;
-  color: #f2eef0;
 }
-.page a:focus-visible { outline: 2px solid #ffd94d; outline-offset: 4px; border-radius: 6px; }
+.page a:focus-visible { outline: 2px solid #1a1816; outline-offset: 4px; border-radius: 6px; }
 
-.header { padding: 8px 6px 26px; }
-
-.title {
-  margin: 28px 6px 0;
-  max-width: 14em;
-  font-size: clamp(36px, 6vw, 68px);
-  line-height: 1.08;
-  font-weight: 600;
-  letter-spacing: -.025em;
-  color: #fff;
-  text-wrap: balance;
-}
-.title span { color: #ffd94d; }
-.lead { margin: 20px 6px 0; max-width: 30em; font-size: clamp(17px, 2vw, 21px); line-height: 1.5; color: #a29a9e; text-wrap: pretty; }
-.section { margin: 52px 6px 22px; font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.section { margin: 52px 6px 22px; font-size: clamp(24px, 3vw, 32px); font-weight: 600; letter-spacing: -.02em; color: #1a1816; }
 
 .grid {
   display: grid;
@@ -39,7 +24,8 @@
   flex-direction: column;
   min-width: 0;
   border-radius: 30px;
-  background: #1b171a;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, .04), inset 0 0 0 1px rgba(26, 24, 22, .09);
   overflow: hidden;
 }
 
@@ -65,8 +51,8 @@
   z-index: 1;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #0f0b0d;
-  color: #f2eef0;
+  background: #fffdfa;
+  color: #1a1816;
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -87,27 +73,27 @@
 .statSmall { font-size: 16px; font-weight: 500; opacity: .8; }
 
 .text { display: flex; flex-direction: column; flex: 1; gap: 14px; padding: clamp(22px, 3vw, 32px); }
-.text h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
-.text p { margin: 0; font-size: 16px; line-height: 1.6; color: #a29a9e; text-wrap: pretty; }
+.text h3 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; font-weight: 600; letter-spacing: -.015em; color: #1a1816; text-wrap: balance; }
+.text p { margin: 0; font-size: 16px; line-height: 1.6; color: #4a433e; text-wrap: pretty; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.tags li { padding: 5px 12px; border-radius: 999px; background: rgba(255, 217, 77, .12); color: #ffd94d; font-size: 13px; font-weight: 500; }
+.tags li { padding: 5px 12px; border-radius: 999px; background: rgba(255, 217, 77, .35); color: #5c4300; font-size: 13px; font-weight: 500; }
 .quote { margin: 4px 0 0; padding: 0 0 0 16px; border-left: 3px solid #ffd94d; }
-.quote p { font-size: 19px; line-height: 1.4; font-weight: 500; color: #fff; }
-.quote cite { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: #8a8286; }
+.quote p { font-size: 19px; line-height: 1.4; font-weight: 500; color: #1a1816; }
+.quote cite { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: #8f8780; }
 
 .link {
   align-self: flex-start;
   margin-top: auto;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .07);
-  color: #f2eef0;
+  background: rgba(26, 24, 22, .05);
+  color: #1a1816;
   font-size: 14px;
   font-weight: 500;
   transition: background-color .15s ease, color .15s ease;
 }
-.link:hover { background: #ffd94d; color: #241c04; }
+.page .link:hover { background: #ffd94d; }
 
 /* Four more */
 .extras {
@@ -118,37 +104,27 @@
   margin-top: 26px;
   padding: clamp(24px, 4vw, 44px);
   border-radius: 30px;
-  background-image: linear-gradient(115deg, #1b171a 0%, #201c1d 55%, #2f281c 100%);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, .04), inset 0 0 0 1px rgba(26, 24, 22, .09);
 }
 .extrasText { flex: 1 1 380px; min-width: 0; }
-.extrasText h2, .closing h2 { margin: 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; color: #fff; }
-.extrasText ul { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.5; color: #c9c1c5; }
+.extrasText h2, .closing h2 { margin: 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; color: #1a1816; }
+.extrasText ul { margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 17px; line-height: 1.5; color: #4a433e; }
 .extrasText li { padding-left: 20px; }
-.extrasText li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: -20px; margin-right: 13px; border-radius: 999px; background: #ffd94d; vertical-align: .17em; }
+.extrasText li::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-left: -20px; margin-right: 13px; border-radius: 999px; background: #e0a100; vertical-align: .17em; }
 .extrasShot { flex: 1 1 320px; min-width: 0; max-width: 460px; width: 100%; border-radius: 20px; }
 
-/* Closing card, same purple as "Currently" on the landing page */
+/* Closing card */
 .closing {
-  position: relative;
-  overflow: hidden;
   margin-top: 26px;
   padding: clamp(28px, 4.5vw, 52px);
   border-radius: 30px;
-  background: linear-gradient(150deg, #a78bfa 0%, #8b5cf6 45%, #6d3ef2 100%);
+  background: rgba(124, 77, 255, .09);
 }
-.closing h2, .closing p { position: relative; }
-.closing p { margin: 20px 0 0; max-width: 36em; font-size: 18px; line-height: 1.55; color: #eee7ff; text-wrap: pretty; }
-.blob1, .blob2 { position: absolute; border-radius: 64px; pointer-events: none; }
-.blob1 { right: -60px; bottom: -80px; width: 300px; height: 300px; background: rgba(255, 255, 255, .16); transform: rotate(14deg); }
-.blob2 { right: 40px; bottom: -120px; width: 260px; height: 260px; background: rgba(255, 255, 255, .22); transform: rotate(-8deg); }
-
-.footer { display: flex; justify-content: space-between; gap: 16px; padding: 34px 6px 0; font-size: 15px; color: #6f676b; }
-.footer a { color: #8a8286; }
-.footer a:hover { color: #fff; }
+.closing p { margin: 20px 0 0; max-width: 36em; font-size: 18px; line-height: 1.55; color: #3a3430; text-wrap: pretty; }
 
 @media (max-width: 640px) {
   .page { padding: 24px 16px 48px; }
-  .title { margin: 12px 4px 0; }
   .section { margin: 36px 4px 16px; }
   .grid, .grid3, .extras { gap: 16px; }
   .extras, .closing { margin-top: 16px; }
@@ -156,6 +132,5 @@
   .media { border-radius: 18px; }
   .text p { font-size: 15px; }
   .closing p { font-size: 16px; }
-  .blob1, .blob2 { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) { .link { transition: none; } }

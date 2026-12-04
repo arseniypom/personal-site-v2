@@ -1,20 +1,21 @@
 import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { Metadata, Viewport } from 'next';
+import guide from '../claude-at-100/guide.module.css';
 import styles from './projects.module.css';
 
 export const metadata: Metadata = {
-  title: 'You could build this',
+  title: 'AI Project Ideas for Beginners',
   description: 'Small tools people made with AI for their own work and home, from a replaced $29-a-month subscription to a carb counter for a son.',
   alternates: { canonical: '/ai-beginner-projects' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'You could build this',
+    title: 'AI Project Ideas for Beginners',
     description: 'Small tools people made with AI for their own home and work.',
     url: '/ai-beginner-projects',
   },
 };
-export const viewport: Viewport = { themeColor: '#0f0b0d', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
 
 type Tone = 'yellow' | 'purple' | 'orange';
 
@@ -242,16 +243,16 @@ function Card({ project, index }: { project: Project; index?: number }) {
 
 export default function BeginnerProjectsPage() {
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
+    <div className={`${styles.page} ${guide.light}`}>
+      <header className={guide.header}>
         <ResourcesBackLink />
       </header>
 
       <main>
-        <h1 className={styles.title}>
-          You could <span>build this</span>
+        <h1 className={guide.title}>
+          AI Project Ideas for <span>Beginners</span>
         </h1>
-        <p className={styles.lead}>
+        <p className={guide.lead}>
           Small tools people made with AI for their own home and work. Several of them had never written code.
         </p>
 
@@ -288,8 +289,6 @@ export default function BeginnerProjectsPage() {
         </section>
 
         <section className={styles.closing}>
-          <div className={styles.blob1}></div>
-          <div className={styles.blob2}></div>
           <h2>What would you build?</h2>
           <p>
             Most of these started with something small and annoying, like a subscription that asked for more
@@ -303,7 +302,7 @@ export default function BeginnerProjectsPage() {
         </section>
       </main>
 
-      <footer className={styles.footer}>
+      <footer className={guide.footer}>
         <div>Made by me &copy;2026</div>
         <a href="/">pomazkov.com</a>
       </footer>
