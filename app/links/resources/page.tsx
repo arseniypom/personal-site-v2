@@ -44,7 +44,7 @@ const resources = [
     href: '/prompt-audit',
   },
   {
-    title: 'AI Projects for Beginners',
+    title: 'You could build this',
     sub: 'Small projects people built with AI for work and home',
     href: '/ai-beginner-projects',
   },
