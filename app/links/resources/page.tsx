@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: 'Set up your free Jarvis',
+    sub: 'A free AI assistant built by Stanford researchers, with a prompt for each step',
+    href: '/jarvis',
+  },
+  {
     title: 'My AI Editing Shortlist',
     sub: 'My picks for editing Reels, TikToks and Shorts',
     href: '/ai-editing-tools',
@@ -39,7 +44,7 @@ const resources = [
     href: '/prompt-audit',
   },
   {
-    title: 'You could build this',
+    title: 'AI Projects for Beginners',
     sub: 'Small projects people built with AI for work and home',
     href: '/ai-beginner-projects',
   },

@@ -1,0 +1,19 @@
+/* /jarvis: extras on top of the shared guide styles. Inline code and cards come from /skills. */
+/* Keeps the marker behind the line above it when the title wraps */
+h1.title { isolation: isolate; }
+h1.title span { position: relative; z-index: -1; }
+
+.toc { margin-top: 32px; }
+
+.link { font-weight: 600; color: #1a1816; text-decoration: underline; text-decoration-color: rgba(26, 24, 22, .25); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: #1a1816; }
+
+/* Three memory files in one row */
+.files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+@media (max-width: 640px) {
+  h1.title { line-height: 1.18; }
+  .toc { margin-top: 24px; }
+  .files { grid-template-columns: 1fr; gap: 8px; }
+  .files > div { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 18px; }
+}
