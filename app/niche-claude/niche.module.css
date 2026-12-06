@@ -1,0 +1,14 @@
+/* /niche-claude: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
+/* Keeps the marker behind the line above it when the title wraps */
+h1.title { isolation: isolate; }
+h1.title span { position: relative; z-index: -1; }
+
+.toc { margin-top: 32px; }
+
+.link { font-weight: 600; color: #1a1816; text-decoration: underline; text-decoration-color: rgba(26, 24, 22, .25); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: #1a1816; }
+
+@media (max-width: 640px) {
+  h1.title { line-height: 1.18; }
+  .toc { margin-top: 24px; }
+}

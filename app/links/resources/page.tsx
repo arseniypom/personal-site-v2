@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: '5 niche Claude features',
+    sub: 'From a monthly recap to mods, with a prompt to try each one',
+    href: '/niche-claude',
+  },
+  {
     title: 'Set up your free Jarvis',
     sub: 'A free AI assistant built by Stanford researchers, with a prompt for each step',
     href: '/jarvis',
