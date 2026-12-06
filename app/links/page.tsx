@@ -64,8 +64,8 @@ export default function LinksPage() {
           <img src="/portrait.png" alt="Arsenii" />
         </div>
         <h1 className={`${styles.name} ${styles.profileName}`}>Arsenii Pomazkov</h1>
-        <a className={styles.email} href="mailto:hello@pomazkov.com">hello@pomazkov.com</a>
         <p className={styles.bio}>Big Tech engineer. Your shortcut to using AI like a pro</p>
+        <a className={styles.email} href="mailto:hello@pomazkov.com">hello@pomazkov.com</a>
       </header>
 
       <ul className={styles.list}>

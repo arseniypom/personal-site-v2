@@ -54,15 +54,6 @@
   font-weight: 700;
 }
 
-.email {
-  margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #615952;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .handle {
   position: absolute;
   top: -40px;
@@ -79,6 +70,13 @@
   line-height: 1.45;
   color: #615952;
   text-wrap: balance;
+}
+
+.email {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #615952;
 }
 
 .list {
