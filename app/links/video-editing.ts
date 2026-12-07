@@ -140,7 +140,7 @@ export const videoEditing: ProductPage = {
     kit: {
       title: 'The kit folder',
       items: [
-        'My editing skill: 7 stages, stops and 35 scripts',
+        'My editing skill: 7 stages, stops and 37 scripts',
         'A tested playbook for Edits for Mac, so Claude edits your project live in the app',
         '4 ready styles (dark, split panel, minimal, dialogue) and a blank template',
         'Every prompt from the guide in one file',
@@ -197,7 +197,7 @@ export const videoEditing: ProductPage = {
     priceNote: 'one-time',
     features: [
       '19-page guide (PDF)',
-      'My editing skill with 35 scripts',
+      'My editing skill with 37 scripts',
       'A tested playbook for Edits for Mac',
       '4 ready styles and a blank template',
       'Every prompt in one file',
