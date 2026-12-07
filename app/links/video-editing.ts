@@ -52,7 +52,7 @@ export type ProductPage = {
 const IMG = '/video-editing';
 
 // Proof in the hero: views on @ask.arsenii since the account started. Keep it exactly true.
-export const VIEWS = '740K'; // 743.5K on Dec 1: 12 reels + 3 trial reels, rounded down
+export const VIEWS = '800K';
 export const VIEWS_PERIOD = '3 weeks';
 
 // Stripe Payment Link, account "Pomazkov". The live link (Managed Payments on) is used only on the
