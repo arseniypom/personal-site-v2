@@ -38,12 +38,7 @@ SAFETY
 - If something can't be moved, leave it and tell me how many items stayed.
 
 SCANNING
-- Start with a "Scan" button, then show live progress with a ring and a Stop button.
-- Measure folders with several du processes in parallel, staying on one disk and not following links. Get the free space from df on /System/Volumes/Data.
-- macOS may ask for access to Desktop, Documents and Downloads, and du waits for my answer. Show "Click Allow" while it waits, and move on after a few minutes.
-- XCTestDevices holds APFS clones, so du counts the same data many times. Don't count more than a delete would really free.
-- Get the last opened date from mdls, app icons from each app's .icns file with sips, and previews from qlmanage with a time limit. Cache the images.
-- A slow or locked folder must never stop the scan. Save the result, so the app opens instantly next time with the scan date and a rescan button.
+Start with a "Scan" button, show live progress, and save the result so the app opens instantly next time.
 
 Before it's installed, the page can't see my disk. Show realistic sample data there and an "Install" button, with every animation working.
 
