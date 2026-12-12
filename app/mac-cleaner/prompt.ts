@@ -1,7 +1,7 @@
 /** The prompt behind the Mac cleaner from video 31: the two original messages plus what we learned while building it. */
 export const buildPrompt = `Build me a Mac app called Free Space. It shows what is taking up space on my MacBook and cleans the junk in one click.
 
-Make it an artifact I can install with "Install as app". Use the desktop capability with full access to this computer, so the app reads my real disk. Read the documentation for that capability before you write code, and don't guess the API: the page gets it with claude.use("desktop") and lists "full-access" in its claude-artifacts-manifest tag. Everything stays on my Mac. Build the finished app in one go, without asking me questions first.
+Make it an artifact I can install with "Install as app". Use the desktop capability with full access to this computer, so the app reads my real disk. Everything stays on my Mac. Build the finished app in one go, without asking me questions first.
 
 STYLE
 One dashboard that looks great on video. No sidebar, no treemap, nothing technical. Labels are one to three words, with no full sentences anywhere. Font: Schibsted Grotesk, with very large bold numbers and a small GB next to them. Warm paper background #efeee9, white cards with 26px corners, dark text #1c1a17. Add a dark theme that follows the system. Window 1140 × 800 with a hidden title bar. Cards stack when the window is narrow.
