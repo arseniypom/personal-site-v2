@@ -1,0 +1,49 @@
+/* /mac-cleaner: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
+/* Keeps the marker behind the line above it when the title wraps */
+h1.title { isolation: isolate; }
+h1.title span { position: relative; z-index: -1; white-space: nowrap; }
+
+.demo { margin: 40px 0 0; }
+.demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(26, 24, 22, .09);
+}
+
+.steps { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  position: relative;
+  padding-left: 42px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--g-text, #4a433e);
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 600;
+}
+.steps b { font-weight: 600; color: var(--g-ink, #1a1816); }
+
+.link { font-weight: 600; color: #1a1816; text-decoration: underline; text-decoration-color: rgba(26, 24, 22, .25); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: #1a1816; }
+
+@media (max-width: 640px) {
+  h1.title { line-height: 1.18; }
+  .demo { margin-top: 28px; }
+  .demo video { border-radius: 14px; }
+  .steps li { font-size: 16px; }
+}

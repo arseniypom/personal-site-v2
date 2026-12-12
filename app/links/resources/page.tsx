@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: 'Build your own Mac cleaner',
+    sub: 'The app from my video, with the full prompt to build it in Claude',
+    href: '/mac-cleaner',
+  },
+  {
     title: 'Nano Banana 3 prompts',
     sub: 'Every image from the video and carousel, with a prompt to paste into Gemini',
     href: '/nano-banana',
