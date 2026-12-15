@@ -1,51 +1,51 @@
 {
-  "checkedAt": "2026-11-19",
-  "indexVersion": "5.0.1",
+  "checkedAt": "2026-12-15",
+  "indexVersion": "5.0.2",
   "models": [
     {
-      "id": "gpt-6-2-astra-low",
-      "name": "GPT-6.2 Astra",
+      "id": "gpt-6-3-astra-low",
+      "name": "GPT-6.3 Astra",
       "provider": "openai",
       "effort": "low",
-      "score": 46,
-      "cost": 0.66,
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-low"
+      "score": 43,
+      "cost": 0.39,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low"
     },
     {
-      "id": "gpt-6-2-astra-medium",
-      "name": "GPT-6.2 Astra",
+      "id": "gpt-6-3-astra-medium",
+      "name": "GPT-6.3 Astra",
       "provider": "openai",
       "effort": "medium",
       "score": 57,
-      "cost": 1.62,
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium"
+      "cost": 1.01,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium"
     },
     {
-      "id": "gpt-6-2-astra-high",
-      "name": "GPT-6.2 Astra",
+      "id": "gpt-6-3-astra-high",
+      "name": "GPT-6.3 Astra",
       "provider": "openai",
       "effort": "high",
-      "score": 60,
-      "cost": 2.07,
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-high"
+      "score": 61,
+      "cost": 1.95,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high"
     },
     {
-      "id": "gpt-6-2-astra-xhigh",
-      "name": "GPT-6.2 Astra",
+      "id": "gpt-6-3-astra-xhigh",
+      "name": "GPT-6.3 Astra",
       "provider": "openai",
       "effort": "xhigh",
       "score": 62,
-      "cost": 2.52,
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh"
+      "cost": 2.74,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh"
     },
     {
-      "id": "gpt-6-2-astra",
-      "name": "GPT-6.2 Astra",
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
       "provider": "openai",
       "effort": "max",
-      "score": 62,
-      "cost": 4.0,
-      "source": "https://artificialanalysis.ai/models/gpt-6-2-astra"
+      "score": 64,
+      "cost": 6.13,
+      "source": "https://artificialanalysis.ai/models/gpt-6-3-astra"
     },
     {
       "id": "gpt-6-2-sol-low",
@@ -61,7 +61,7 @@
       "name": "GPT-6.2 Sol",
       "provider": "openai",
       "effort": "medium",
-      "score": 53,
+      "score": 52,
       "cost": 0.41,
       "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium"
     },
@@ -115,7 +115,7 @@
       "name": "GPT-6.1 Terra",
       "provider": "openai",
       "effort": "high",
-      "score": 42,
+      "score": 43,
       "cost": 0.26,
       "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-high"
     },
@@ -143,7 +143,7 @@
       "provider": "openai",
       "effort": "medium",
       "score": 18,
-      "cost": 0.04,
+      "cost": 0.05,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-medium"
     },
     {
@@ -152,7 +152,7 @@
       "provider": "openai",
       "effort": "high",
       "score": 21,
-      "cost": 0.07,
+      "cost": 0.08,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-high"
     },
     {
@@ -161,7 +161,7 @@
       "provider": "openai",
       "effort": "xhigh",
       "score": 23,
-      "cost": 0.1,
+      "cost": 0.14,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh"
     },
     {
@@ -196,7 +196,7 @@
       "name": "Claude Opus 5.5",
       "provider": "anthropic",
       "effort": "xhigh",
-      "score": 57,
+      "score": 58,
       "cost": 6.05,
       "source": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh"
     },
@@ -206,7 +206,7 @@
       "provider": "openai",
       "effort": "max",
       "score": 28,
-      "cost": 0.15,
+      "cost": 0.2,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna"
     },
     {
@@ -259,7 +259,7 @@
       "name": "Claude Sonnet 5.5",
       "provider": "anthropic",
       "effort": "high",
-      "score": 42,
+      "score": 41,
       "cost": 1.64,
       "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high"
     },
@@ -278,7 +278,7 @@
       "provider": "openai",
       "effort": "low",
       "score": 10,
-      "cost": 0.01,
+      "cost": 0.0056,
       "source": "https://artificialanalysis.ai/models/gpt-6-luna-low"
     },
     {
@@ -323,7 +323,7 @@
       "provider": "anthropic",
       "effort": "low",
       "score": 19,
-      "cost": 0.04,
+      "cost": 0.12,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-low"
     },
     {
@@ -332,7 +332,7 @@
       "provider": "anthropic",
       "effort": "medium",
       "score": 25,
-      "cost": 0.09,
+      "cost": 0.34,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium"
     },
     {
@@ -341,7 +341,7 @@
       "provider": "anthropic",
       "effort": "high",
       "score": 30,
-      "cost": 0.16,
+      "cost": 0.66,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-high"
     },
     {
@@ -350,7 +350,7 @@
       "provider": "anthropic",
       "effort": "xhigh",
       "score": 35,
-      "cost": 0.25,
+      "cost": 1.09,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh"
     },
     {
@@ -358,8 +358,8 @@
       "name": "Claude Haiku 5.5",
       "provider": "anthropic",
       "effort": "max",
-      "score": 36,
-      "cost": 0.41,
+      "score": 37,
+      "cost": 1.87,
       "source": "https://artificialanalysis.ai/models/claude-haiku-5-5"
     }
   ]

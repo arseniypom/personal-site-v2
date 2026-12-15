@@ -15,6 +15,8 @@ const tiers = [
   { letter: 'C', min: 30, max: 40, title: 'Routine tasks', examples: 'Boilerplate code and small edits', className: styles.tierC },
   { letter: 'D', min: 0, max: 30, title: 'Simplest tasks', examples: 'Short answers and classification', className: styles.tierD },
 ];
+// Score bar: the top score in the data fills it completely.
+const topScore = Math.max(...snapshot.models.map(model => model.score));
 const money = (value: number) => `$${value.toFixed(value < 0.01 ? 4 : 2)}`;
 const points = (value: number) => value === 1 ? 'pt' : 'pts';
 const label = (model: Model) => `${model.name} · ${efforts[model.effort]}`;
@@ -50,7 +52,7 @@ export default function ModelRanking() {
             <thead><tr>
               <th scope="col">Model / reasoning</th>
               {showAll && <th scope="col" className={styles.alternativeHeading}>Better pick</th>}
-              <th scope="col"><span title="Artificial Analysis Intelligence Index v5.0.1">Intelligence index</span></th>
+              <th scope="col"><span title="Artificial Analysis Intelligence Index v5.0.2">Intelligence index</span></th>
               <th scope="col"><span title="Weighted average API cost per Artificial Analysis benchmark task, in US dollars.">$ per task</span></th>
             </tr></thead>
             <tbody>{rows.map(model => {
@@ -62,7 +64,7 @@ export default function ModelRanking() {
               return <tr id={model.id} key={model.id} className={alternative ? styles.rowMuted : undefined}>
                 <th scope="row"><a href={model.source} target="_blank" rel="noreferrer" className={styles.name}><Image className={`${styles.icon} ${model.provider === 'openai' ? styles.openai : ''}`} src={`/model-icons/${model.provider === 'anthropic' ? 'claude' : 'gpt-seeklogo'}.png`} alt="" width={20} height={20} /><span>{model.name}<span className={styles.effort}>{efforts[model.effort]}</span></span></a>{alternative && <span className={styles.srOnly}>Not recommended in this comparison.</span>}</th>
                 {showAll && <td className={styles.alternative}>{alternative ? <a href={`#${alternative.id}`} aria-label={`Better pick: ${label(alternative)}. ${reason}`}><span className={styles.alternativeLabel}>Better pick</span><span>{alternative.name.replace('Claude ', '')} <span className={styles.alternativeEffort}>{efforts[alternative.effort]}</span></span><small>{reason}</small></a> : null}</td>}
-                <td className={styles.scoreCell}><span className={styles.score}><span className={styles.scoreBar} aria-hidden="true"><i style={{ width: `${model.score / 60 * 100}%` }} /></span>{model.score}</span></td>
+                <td className={styles.scoreCell}><span className={styles.score}><span className={styles.scoreBar} aria-hidden="true"><i style={{ width: `${model.score / topScore * 100}%` }} /></span>{model.score}</span></td>
                 <td className={styles.cost}>{money(model.cost)}</td>
               </tr>;
             })}</tbody>
