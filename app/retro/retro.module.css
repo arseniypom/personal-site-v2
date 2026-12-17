@@ -1,0 +1,3 @@
+/* /retro: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
+.credit { margin: 48px 0 0; font-size: 14px; line-height: 1.6; color: var(--g-muted, #8a8286); }
+.credit a { font-weight: 500; }

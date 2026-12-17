@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: 'The retro skill',
+    sub: 'Turns Claude’s mistakes into rules and checks, so they don’t happen again',
+    href: '/retro',
+  },
+  {
     title: 'Build your own Mac cleaner',
     sub: 'The app from my video, with the full prompt to build it in Claude',
     href: '/mac-cleaner',
