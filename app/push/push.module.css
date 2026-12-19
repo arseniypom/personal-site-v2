@@ -1,0 +1,24 @@
+/* /push: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
+/* Something to say out loud: same card as a prompt, without the copy button */
+.say { padding-top: 6px; }
+.say p::before { content: '“'; }
+.say p::after { content: '”'; }
+
+.picture { display: block; width: 100%; height: auto; border-radius: 24px; }
+
+.examples { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; font-size: 16px; font-weight: 600; color: #1a1816; }
+.examples span { padding: 0 4px; text-decoration: underline; text-decoration-color: rgba(26, 24, 22, .25); text-underline-offset: 3px; }
+.examples:hover span { text-decoration-color: #1a1816; }
+
+.keys { margin: 0; display: grid; gap: 10px; }
+.keys div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+.keys dt { font-weight: 600; color: #1a1816; }
+.keys dd { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
+.keys kbd { font: inherit; font-weight: 600; color: #1a1816; }
+
+@media (max-width: 640px) {
+  .picture { border-radius: 20px; }
+  .keys { gap: 16px; }
+  .keys div { display: block; }
+  .keys dd { display: grid; gap: 2px; margin-top: 4px; }
+}

@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: '5 new Claude features to try',
+    sub: 'From phone widgets to your own apps, with something to try in each one',
+    href: '/push',
+  },
+  {
     title: 'The retro skill',
     sub: 'Turns Claude’s mistakes into rules and checks, so they don’t happen again',
     href: '/retro',
