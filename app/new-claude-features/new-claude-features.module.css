@@ -1,4 +1,4 @@
-/* /push: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
+/* /new-claude-features: extras on top of the shared guide styles (claude-at-100/guide.module.css). */
 /* Something to say out loud: same card as a prompt, without the copy button */
 .say { padding-top: 6px; }
 .say p::before { content: '“'; }

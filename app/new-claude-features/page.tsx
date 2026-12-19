@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import CopyPrompt from '../claude-at-100/CopyPrompt';
 import styles from '../claude-at-100/guide.module.css';
 import niche from '../niche-claude/niche.module.css';
-import own from './push.module.css';
+import own from './new-claude-features.module.css';
 
 const title = '5 new Claude features to try';
 const description = 'Widgets, your own apps, dictation, Apple Watch and design, with something to try in each one.';
@@ -12,8 +12,8 @@ const description = 'Widgets, your own apps, dictation, Apple Watch and design, 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/push' },
-  openGraph: { type: 'website', locale: 'en_US', title, description, url: '/push' },
+  alternates: { canonical: '/new-claude-features' },
+  openGraph: { type: 'website', locale: 'en_US', title, description, url: '/new-claude-features' },
 };
 export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
 
@@ -58,7 +58,7 @@ const features: Feature[] = [
     name: 'Claude widgets',
     subtitle: 'Track anything from your phone’s home screen.',
     image: {
-      src: '/push/widget.webp',
+      src: '/new-claude-features/widget.webp',
       alt: 'Widget on a phone screen: the next meeting, a Join button and notes for it',
     },
     intro: 'Count push-ups, or see your next meeting with your notes and a Join button. Describe what you need in a chat and Claude builds the widget. To change it later, ask in the same chat.',
@@ -83,12 +83,12 @@ Add +5 and +10 buttons. Start from zero every morning.`,
     name: 'Personalized apps',
     subtitle: 'Make a small app that works the way you do.',
     image: {
-      src: '/push/install.webp',
+      src: '/new-claude-features/install.webp',
       alt: 'Install as app in the artifact menu, next to the same artifact open in its own window',
     },
     intro: 'Describe a tool you need, like a timer with your own intervals. Claude builds it, and you install it on your computer with its own icon and window.',
     examples: {
-      image: { src: '/push/apps.webp', alt: 'Desktop with apps made in Claude: a body atlas, an image editor and a terminal' },
+      image: { src: '/new-claude-features/apps.webp', alt: 'Desktop with apps made in Claude: a body atlas, an image editor and a terminal' },
       href: 'https://claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ',
       label: 'Try apps an Anthropic engineer made this way',
     },
@@ -111,7 +111,7 @@ Make the time big enough to read from across the room. Play a sound when it’s 
     name: 'AI dictation anywhere',
     subtitle: 'Talk instead of typing in almost any app.',
     image: {
-      src: '/push/dictation.webp',
+      src: '/new-claude-features/dictation.webp',
       alt: 'Dictation bar under an email: the spoken words appear in the draft',
     },
     intro: 'Hold a key and talk, and Claude types your words where the cursor is. With the second shortcut you say what you need, and Claude writes the text for you.',
@@ -146,7 +146,7 @@ Make the time big enough to read from across the room. Play a sound when it’s 
     name: 'Claude for Apple Watch',
     subtitle: 'Ask Claude out loud when your hands are busy.',
     image: {
-      src: '/push/watch.webp',
+      src: '/new-claude-features/watch.webp',
       alt: 'Claude on an Apple Watch, with a microphone button',
     },
     intro: 'Handy at the gym or on a walk. With Wi-Fi or cellular on the watch, you don’t need your iPhone nearby.',
@@ -168,7 +168,7 @@ Make the time big enough to read from across the room. Play a sound when it’s 
     name: 'Design inside the chat',
     subtitle: 'Get a poster or a landing page without a designer.',
     image: {
-      src: '/push/design.webp',
+      src: '/new-claude-features/design.webp',
       alt: 'A chat with the request “Design a holiday window sign for the store” and the finished sign next to it',
     },
     intro: 'The design opens next to your chat. Click any part of it to comment on what to fix, or ask for bigger changes in the chat.',

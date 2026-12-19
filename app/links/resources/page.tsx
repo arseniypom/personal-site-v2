@@ -16,7 +16,7 @@ const resources = [
   {
     title: '5 new Claude features to try',
     sub: 'From phone widgets to your own apps, with something to try in each one',
-    href: '/push',
+    href: '/new-claude-features',
   },
   {
     title: 'The retro skill',
