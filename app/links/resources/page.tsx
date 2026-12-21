@@ -14,6 +14,11 @@ export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' 
 
 const resources = [
   {
+    title: 'The Apple design skill',
+    sub: 'Find and fix what feels off in your app, using design rules from Apple’s talks',
+    href: '/apple-design-skill',
+  },
+  {
     title: '5 new Claude features to try',
     sub: 'From phone widgets to your own apps, with something to try in each one',
     href: '/new-claude-features',
