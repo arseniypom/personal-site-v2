@@ -52,7 +52,7 @@ export default function ModelRanking() {
             <thead><tr>
               <th scope="col">Model / reasoning</th>
               {showAll && <th scope="col" className={styles.alternativeHeading}>Better pick</th>}
-              <th scope="col"><span title="Artificial Analysis Intelligence Index v5.0.2">Intelligence index</span></th>
+              <th scope="col"><span title="Artificial Analysis Intelligence Index v5.1">Intelligence index</span></th>
               <th scope="col"><span title="Weighted average API cost per Artificial Analysis benchmark task, in US dollars.">$ per task</span></th>
             </tr></thead>
             <tbody>{rows.map(model => {
