@@ -1,0 +1,84 @@
+/* Card pictures. Sizes are in cqw (1% of the cover width), so one drawing works for small and large cards. */
+.photo { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+
+.center { object-position: center; }
+
+.tile { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.sky { background: linear-gradient(150deg, #93d4ff 0%, #4f9dff 50%, #2563eb 100%); }
+.orange { background: linear-gradient(150deg, #ffb366 0%, #f97316 55%, #e2570b 100%); }
+.purple { background: linear-gradient(150deg, #a78bfa 0%, #8b5cf6 45%, #6d3ef2 100%); }
+.yellow { background: linear-gradient(150deg, #ffe680 0%, #ffd94d 50%, #f5c518 100%); color: #0f0b0d; }
+.dark { background: #0f0b0d; }
+
+/* Apple design skill: a settings panel */
+.panel {
+  width: 58cqw;
+  padding: 1.5cqw 5cqw;
+  border-radius: 6cqw;
+  background: #fff;
+  box-shadow: 0 3cqw 8cqw rgba(12, 42, 110, 0.28);
+}
+.control { height: 14cqw; display: flex; align-items: center; justify-content: space-between; }
+.control + .control { border-top: 1px solid rgba(26, 24, 22, 0.08); }
+.label { width: 20cqw; height: 2.6cqw; border-radius: 99px; background: rgba(26, 24, 22, 0.16); }
+.toggle { position: relative; width: 13cqw; height: 7.8cqw; border-radius: 99px; background: #34c759; }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.8cqw;
+  right: 0.8cqw;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.2);
+}
+.slider {
+  position: relative;
+  width: 100%;
+  height: 1.6cqw;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2f7bff 62%, rgba(26, 24, 22, 0.12) 62%);
+}
+.slider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(26, 24, 22, 0.06), 0 0.6cqw 2cqw rgba(0, 0, 0, 0.22);
+  transform: translate(-50%, -50%);
+}
+.button { width: 100%; height: 8.6cqw; border-radius: 99px; background: #2f7bff; }
+
+/* AI model tier list */
+.tiers { width: 72cqw; display: flex; flex-direction: column; gap: 3.5cqw; }
+.tier { display: flex; align-items: center; gap: 4cqw; }
+.tier b {
+  flex-shrink: 0;
+  width: 15cqw;
+  height: 15cqw;
+  border-radius: 4cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9cqw;
+  font-weight: 600;
+  line-height: 1;
+  color: #0f0b0d;
+  background: #ffd94d;
+}
+.tier i { height: 3cqw; border-radius: 99px; background: #ffd94d; }
+.tier:nth-child(2) :is(b, i) { background: #c7a5ff; }
+.tier:nth-child(3) :is(b, i) { background: #a9c5ff; }
+
+/* Jarvis: a voice wave */
+.wave { height: 34cqw; display: flex; align-items: center; gap: 3cqw; }
+.wave i { width: 3.6cqw; border-radius: 99px; background: #fff; }
+
+/* Editing tools: app icons */
+.icons { display: grid; grid-template-columns: repeat(3, 19cqw); gap: 5cqw; }
+.icons img { width: 19cqw; height: 19cqw; border-radius: 4.6cqw; object-fit: cover; display: block; }

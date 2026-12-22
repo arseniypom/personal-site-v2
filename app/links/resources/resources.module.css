@@ -1,0 +1,135 @@
+/* /links/resources — phone-first like /links, but opens up to a wider grid on larger screens. */
+.page { max-width: 460px; }
+
+.search {
+  position: relative;
+  margin-top: 20px;
+  color: #8f8780;
+}
+.search svg { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.search input {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px 0 52px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), inset 0 0 0 1px rgba(26, 24, 22, 0.14);
+  color: #1a1816;
+  /* 16px or more, otherwise iOS zooms the page on focus */
+  font: inherit;
+  font-size: 17px;
+  appearance: none;
+}
+.search input::placeholder { color: #756d66; opacity: 1; }
+.search input:focus { outline: 2px solid #1a1816; outline-offset: 0; }
+
+.section { margin-top: 34px; }
+.section h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: #1a1816; }
+
+/* Same white surface as the rows below, so a card reads as one item to open */
+.cards {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), inset 0 0 0 1px rgba(26, 24, 22, 0.09);
+  color: #1a1816;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:active { transform: scale(0.98); }
+.card:focus-visible { outline: 2px solid #1a1816; outline-offset: 3px; }
+@media (hover: hover) {
+  .card:hover { background-color: #f3ede4; }
+  .card:hover .cardType { color: #1a1816; }
+}
+.cover {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+  overflow: hidden;
+}
+/* Keeps light screenshots from melting into the card */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(26, 24, 22, 0.09);
+}
+.cardText { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12px 8px 6px; }
+.cardTitle { font-size: 16px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+/* Two columns on a phone are too narrow for the description */
+.cardSub { display: none; margin-top: 4px; font-size: 14px; line-height: 1.4; color: #756d66; text-wrap: pretty; }
+.cardType {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: #756d66;
+  transition: color 0.15s ease;
+}
+
+/* New: one per row on a phone, picture on the left */
+.wide { grid-template-columns: minmax(0, 1fr); }
+.wide .card { flex-direction: row; }
+.wide .cover { width: 40%; aspect-ratio: auto; min-height: 124px; }
+.wide .cardText { padding: 8px 8px 6px 14px; }
+.wide .cardSub { display: block; }
+
+.section .rows { margin-top: 14px; }
+.rows { margin-top: 20px; }
+
+.empty { margin: 28px 4px 0; font-size: 16px; line-height: 1.5; color: #47413b; overflow-wrap: anywhere; }
+.empty button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: #1a1816;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .page { max-width: 952px; }
+  .title { font-size: 40px; }
+  .search { max-width: 560px; }
+  .section { margin-top: 48px; }
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .cardSub { display: block; }
+  .wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide .cover { min-height: 150px; }
+  .wide .cardTitle { font-size: 18px; }
+  .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  .rows a { height: 100%; }
+}
