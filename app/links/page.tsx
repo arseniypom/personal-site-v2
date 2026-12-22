@@ -39,6 +39,22 @@ const links: LinkItem[] = [
   },
 ];
 
+/** Affiliate links. Add a tool here only once its partner link is approved. */
+const tools: LinkItem[] = [
+  {
+    title: 'Higgsfield',
+    sub: 'Make images and videos with AI',
+    // Terms: higgsfield.ai/affiliate, checked Dec 22, 2026
+    offer: 'Up to 50% off for 3 hours after login with my link',
+    href: 'https://higgsfield.ai?fpr=arsenii-bc4283',
+    tone: 'logo',
+    external: true,
+    partner: true,
+    // eslint-disable-next-line @next/next/no-img-element
+    icon: <img src="/tools/higgsfield.png" alt="" />,
+  },
+];
+
 export default function LinksPage() {
   return (
     <main className={styles.page}>
@@ -82,6 +98,14 @@ export default function LinksPage() {
         </li>
         {links.map((link) => <LinkCard key={link.href} {...link} />)}
       </ul>
+
+      <section className={styles.tools}>
+        <h2>Tools I use</h2>
+        <ul className={styles.list}>
+          {tools.map((tool) => <LinkCard key={tool.href} {...tool} />)}
+        </ul>
+        <p>Partner links: I may earn a commission if you sign up</p>
+      </section>
     </main>
   );
 }
