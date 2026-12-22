@@ -96,15 +96,21 @@ export default function LinksPage() {
             </span>
           </a>
         </li>
-        {links.map((link) => <LinkCard key={link.href} {...link} />)}
       </ul>
 
-      <section className={styles.tools}>
+      <section className={styles.section}>
         <h2>Tools I use</h2>
         <ul className={styles.list}>
           {tools.map((tool) => <LinkCard key={tool.href} {...tool} />)}
         </ul>
         <p>Partner links: I may earn a commission if you sign up</p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>More from me</h2>
+        <ul className={styles.list}>
+          {links.map((link) => <LinkCard key={link.href} {...link} />)}
+        </ul>
       </section>
     </main>
   );
