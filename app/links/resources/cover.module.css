@@ -8,7 +8,25 @@
 .orange { background: linear-gradient(150deg, #ffb366 0%, #f97316 55%, #e2570b 100%); }
 .purple { background: linear-gradient(150deg, #a78bfa 0%, #8b5cf6 45%, #6d3ef2 100%); }
 .yellow { background: linear-gradient(150deg, #ffe680 0%, #ffd94d 50%, #f5c518 100%); color: #0f0b0d; }
+.green { background: linear-gradient(150deg, #9be7c4 0%, #34c08a 50%, #0d9468 100%); }
 .dark { background: #0f0b0d; }
+
+/* Opus 5.6 setup: instructions checked line by line, the outdated one crossed out */
+.sheet {
+  width: 58cqw;
+  padding: 5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  border-radius: 6cqw;
+  background: #fff;
+  box-shadow: 0 3cqw 8cqw rgba(4, 70, 48, 0.28);
+}
+.line { display: flex; align-items: center; gap: 4cqw; color: #0d9468; }
+.line svg { flex-shrink: 0; width: 9cqw; height: 9cqw; }
+.line i { height: 2.8cqw; border-radius: 99px; background: rgba(26, 24, 22, 0.2); }
+.line:nth-child(2) { color: #e5484d; }
+.line:nth-child(2) i { background: rgba(229, 72, 77, 0.3); }
 
 /* Apple design skill: a settings panel */
 .panel {

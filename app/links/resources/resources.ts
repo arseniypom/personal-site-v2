@@ -10,7 +10,6 @@ export type Resource = {
 
 /**
  * Newest first: the first NEW_COUNT go to the "New" section on their own.
- * The Opus 5.6 prep guide sits last because the model is already out.
  */
 export const resources: Resource[] = [
   {
@@ -116,8 +115,12 @@ export const resources: Resource[] = [
 export const NEW_COUNT = 2;
 
 /**
- * "Popular" section, in order. Picked by ManyChat automation runs on Dec 22, 2026:
- * Mac cleaner 59, tier list 59, Jarvis 54, editing tools 41 (next: skills 40, Claude at 100 36).
- * /prompt-audit had 1,103 but is left out: Opus 5.6 is already released.
+ * "Popular" section, in order; the covers of the first three also show on /links.
+ * Picked by ManyChat automation runs on Dec 22, 2026: Opus 5.6 setup 1,103, Mac cleaner 59,
+ * tier list 59, Jarvis 54 (next: editing tools 41, skills 40, Claude at 100 36).
  */
-export const popularHrefs = ['/mac-cleaner', '/ai-models', '/jarvis', '/ai-editing-tools'];
+export const popularHrefs = ['/prompt-audit', '/mac-cleaner', '/ai-models', '/jarvis'];
+
+export const popular = popularHrefs
+  .map((href) => resources.find((r) => r.href === href))
+  .filter((r): r is Resource => !!r);

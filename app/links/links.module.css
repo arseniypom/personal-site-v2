@@ -97,14 +97,13 @@
   background: #fff;
   box-shadow: 0 1px 2px rgba(26, 24, 22, 0.04), inset 0 0 0 1px rgba(26, 24, 22, 0.09);
   color: #1a1816;
-  transition: background-color 0.2s ease, filter 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
 /* Hover only on devices with a real pointer: on phones a tap would leave :hover stuck */
 @media (hover: hover) {
-  .link:not(.course):hover { background-color: #f3ede4; }
-  .link:not(.course):hover .arrow { color: #1a1816; }
-  .course:hover { filter: brightness(1.07); }
+  .link:hover { background-color: #f3ede4; }
+  .link:hover .arrow { color: #1a1816; }
 }
 .link:active { transform: scale(0.98); }
 .link:focus-visible { outline: 2px solid #1a1816; outline-offset: 3px; }
@@ -121,9 +120,7 @@
 }
 /* Newsletter: site accent yellow; dark icon for contrast */
 .newsletter { background: linear-gradient(150deg, #ffe680 0%, #ffd94d 50%, #f5c518 100%); color: #0f0b0d; }
-.purple { background: linear-gradient(150deg, #a78bfa 0%, #8b5cf6 45%, #6d3ef2 100%); }
 .blue { background: linear-gradient(150deg, #93d4ff 0%, #4f9dff 50%, #2563eb 100%); }
-.orange { background: linear-gradient(150deg, #ffb366 0%, #f97316 55%, #e2570b 100%); }
 
 .text {
   flex: 1;
@@ -150,11 +147,54 @@
   transition: color 0.15s ease;
 }
 
-/* Full-gradient course buttons (fake-door test) */
-.course { padding: 18px 20px 18px 24px; box-shadow: none; }
-.course .title { font-size: 18px; color: #fff; }
-.courseSub { font-size: 14px; line-height: 1.35; color: rgba(255, 255, 255, 0.82); text-wrap: balance; }
-.course .arrow { color: #fff; }
+/* Free resources: the whole card is one link; the covers only hint at what is inside */
+.resources { flex-wrap: wrap; row-gap: 10px; }
+/* A tray with three printed guides sticking out of it, cut off at the bottom.
+   The link has 18px on the right for the arrow, the tray needs the same 10px as on the left. */
+.covers {
+  flex: 0 0 calc(100% + 8px);
+  margin-right: -8px;
+  height: 148px;
+  padding: 18px 18px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  border-radius: 20px;
+  background: #f1e9dd;
+  overflow: hidden;
+}
+.sheet {
+  position: relative;
+  min-height: 170px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+/* ::after is the page itself, ::before is the next page showing from behind */
+.sheet::before, .sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(26, 24, 22, 0.07), 0 6px 14px rgba(70, 48, 20, 0.16);
+}
+.sheet::before {
+  background: #fbf8f2;
+  transform: rotate(3.5deg);
+  transform-origin: 50% 100%;
+}
+.sheet:nth-child(1) { rotate: -3deg; }
+.sheet:nth-child(2) { translate: 0 -4px; }
+.sheet:nth-child(3) { rotate: 3deg; }
+.sheetTitle { min-height: 3.6em; margin-bottom: 6px; font-size: clamp(9px, 2.8vw, 11px); text-wrap: balance; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: #1a1816; }
+.cover { display: block; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; container-type: inline-size; }
+.sheetLines { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+.sheetLines i { height: 3px; border-radius: 9px; background: rgba(26, 24, 22, 0.13); }
+.sheetLines i:last-child { width: 60%; }
 
 .guide {
   background: #0f0b0d;

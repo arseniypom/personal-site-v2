@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import styles from './links.module.css';
-import { courses } from './courses';
 import { LinkCard, iconProps, type LinkItem } from './LinkCard';
-
-const listedCourses = courses.filter((course) => course.slug !== 'claude-7-days');
-
-// Course order is shuffled per request so button position doesn't skew the fake-door test.
-export const dynamic = 'force-dynamic';
+import Cover from './resources/Cover';
+import { popular } from './resources/resources';
 
 export const metadata: Metadata = {
   title: 'Arsenii · Links',
@@ -16,16 +12,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#fbf7f1', colorScheme: 'light' };
 
 const links: LinkItem[] = [
-  {
-    title: 'Free guides and resources',
-    href: '/links/resources',
-    tone: 'guide',
-    icon: (
-      <svg {...iconProps}>
-        <path d="M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2Zm0 0v14" />
-      </svg>
-    ),
-  },
   {
     title: 'My no-slop newsletter',
     href: 'https://askarsenii.kit.com/',
@@ -54,7 +40,6 @@ const links: LinkItem[] = [
 ];
 
 export default function LinksPage() {
-  const ordered = Math.random() < 0.5 ? listedCourses : [...listedCourses].reverse();
   return (
     <main className={styles.page}>
       <header className={styles.profile}>
@@ -69,19 +54,32 @@ export default function LinksPage() {
       </header>
 
       <ul className={styles.list}>
-        {ordered.map((c) => (
-          <li key={c.slug}>
-            <a className={`${styles.link} ${styles.course} ${styles[c.tone]}`} href={`/links/${c.slug}`}>
-              <span className={styles.text}>
-                <span className={styles.title}>{c.buttonTitle ?? c.title}</span>
-                <span className={styles.courseSub}>{c.buttonSub}</span>
-              </span>
-              <svg className={styles.arrow} {...iconProps} width={18} height={18}>
-                <path d="M9 18l6-6-6-6" />
+        <li>
+          <a className={`${styles.link} ${styles.resources}`} href="/links/resources">
+            <span className={`${styles.icon} ${styles.guide}`}>
+              <svg {...iconProps}>
+                <path d="M12 6c-2-2-5-2.5-9-2v14c4-.5 7 0 9 2 2-2 5-2.5 9-2V4c-4-.5-7 0-9 2Zm0 0v14" />
               </svg>
-            </a>
-          </li>
-        ))}
+            </span>
+            <span className={styles.text}>
+              <span className={styles.title}>Free guides and resources</span>
+            </span>
+            <svg className={styles.arrow} {...iconProps} width={18} height={18}>
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+            <span className={styles.covers} aria-hidden="true">
+              {popular.slice(0, 3).map((r) => (
+                <span key={r.href} className={styles.sheet}>
+                  <span className={styles.sheetTitle}>{r.title}</span>
+                  <span className={styles.cover}>
+                    <Cover href={r.href} />
+                  </span>
+                  <span className={styles.sheetLines}><i /><i /><i /></span>
+                </span>
+              ))}
+            </span>
+          </a>
+        </li>
         {links.map((link) => <LinkCard key={link.href} {...link} />)}
       </ul>
     </main>

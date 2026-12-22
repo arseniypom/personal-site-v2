@@ -1,5 +1,5 @@
-// Fake-door course pages for /links. Each button opens /links/<slug>;
-// page views of that slug = clicks on its button (Vercel Analytics).
+// Fake-door course pages at /links/<slug>. They are no longer listed on /links (since Dec 22, 2026),
+// but the pages stay live.
 // The page sells a $1 early-bird spot via a Stripe Payment Link (one link per course,
 // so payments compare the two topics). Paid -> Stripe redirects to /links/<slug>/reserved.
 // The rest of the price is NOT charged automatically: at launch, send buyers a payment link.

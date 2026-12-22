@@ -4,13 +4,11 @@ import { useState } from 'react';
 import { LinkCard, iconProps } from '../LinkCard';
 import links from '../links.module.css';
 import Cover from './Cover';
-import { NEW_COUNT, popularHrefs, resources, type Resource } from './resources';
+import { NEW_COUNT, popular as allPopular, resources, type Resource } from './resources';
 import styles from './resources.module.css';
 
 const newest = resources.slice(0, NEW_COUNT);
-const popular = popularHrefs
-  .map((href) => resources.find((r) => r.href === href))
-  .filter((r): r is Resource => !!r && !newest.includes(r));
+const popular = allPopular.filter((r) => !newest.includes(r));
 const rest = resources.filter((r) => !newest.includes(r) && !popular.includes(r));
 
 const normalize = (text: string) => text.toLowerCase().replace(/[’']/g, '');

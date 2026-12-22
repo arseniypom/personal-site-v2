@@ -28,6 +28,22 @@ export default function Cover({ href }: { href: string }) {
         </span>
       );
 
+    case '/prompt-audit':
+      return (
+        <span className={`${styles.tile} ${styles.green}`}>
+          <span className={styles.sheet}>
+            {[78, 60, 70].map((width, i) => (
+              <span key={width} className={styles.line}>
+                <svg {...iconProps} strokeWidth={3.5}>
+                  <path d={i === 1 ? 'M6 6l12 12M18 6 6 18' : 'm5 12.5 4.5 4.5L19 7.5'} />
+                </svg>
+                <i style={{ width: `${width}%` }} />
+              </span>
+            ))}
+          </span>
+        </span>
+      );
+
     case '/ai-models':
       return (
         <span className={`${styles.tile} ${styles.dark}`}>
