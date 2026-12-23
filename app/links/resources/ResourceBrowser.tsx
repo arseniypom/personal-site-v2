@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { LinkCard, iconProps } from '../LinkCard';
 import links from '../links.module.css';
-import Cover from './Cover';
+import Cards from './Cards';
 import { NEW_COUNT, popular as allPopular, resources, type Resource } from './resources';
 import styles from './resources.module.css';
 
@@ -22,30 +22,6 @@ function search(query: string): Resource[] {
   };
   const found = resources.filter((r) => matches(`${r.title} ${r.sub} ${r.type} ${r.keywords}`));
   return [...found.filter((r) => matches(r.title)), ...found.filter((r) => !matches(r.title))];
-}
-
-function Cards({ items, wide }: { items: Resource[]; wide?: boolean }) {
-  return (
-    <ul className={wide ? `${styles.cards} ${styles.wide}` : styles.cards}>
-      {items.map((r) => (
-        <li key={r.href}>
-          <a className={styles.card} href={r.href}>
-            <span className={styles.cover} aria-hidden="true">
-              <Cover href={r.href} />
-            </span>
-            <span className={styles.cardText}>
-              <span className={styles.cardTitle}>{r.title}</span>
-              <span className={styles.cardSub}>{r.sub}</span>
-              <span className={styles.cardType}>
-                {r.type}
-                <svg {...iconProps} width={16} height={16}><path d="M9 18l6-6-6-6" /></svg>
-              </span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 function Rows({ items }: { items: Resource[] }) {
@@ -104,7 +80,7 @@ export default function ResourceBrowser() {
         <>
           <section className={styles.section}>
             <h2>New</h2>
-            <Cards items={newest} wide />
+            <Cards items={newest} layout="wide" />
           </section>
           <section className={styles.section}>
             <h2>Popular</h2>

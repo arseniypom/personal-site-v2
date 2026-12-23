@@ -1,0 +1,29 @@
+.more { padding: 56px 6px 24px; border-top: 1px solid rgba(26, 24, 22, 0.09); }
+.more h2 { margin: 0 0 24px; font-size: clamp(30px, 3.4vw, 38px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; color: #1a1816; }
+
+.more .all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 52px;
+  margin-top: 24px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #1a1816;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.more .all:active { transform: scale(0.98); }
+.more .all:focus-visible { outline: 2px solid #1a1816; outline-offset: 3px; border-radius: 999px; }
+@media (hover: hover) {
+  .more .all:hover { background: #3a3430; }
+}
+
+@media (max-width: 640px) {
+  .more { padding: 44px 0 12px; }
+  .more h2 { margin: 0 4px 20px; }
+  .more .all { width: 100%; margin-top: 16px; }
+}

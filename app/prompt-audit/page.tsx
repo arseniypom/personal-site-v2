@@ -1,3 +1,4 @@
+import MoreGuides from '../../components/MoreGuides';
 import ResourcesBackLink from '../../components/ResourcesBackLink';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
@@ -164,6 +165,7 @@ export default function PromptAuditPage() {
           </Section>
         </div>
 
+        <MoreGuides hrefs={['/retro', '/mac-cleaner', '/ai-models']} />
       </main>
 
       <footer className={styles.footer}>

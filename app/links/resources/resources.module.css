@@ -88,11 +88,11 @@
 }
 
 /* New: one per row on a phone, picture on the left */
-.wide { grid-template-columns: minmax(0, 1fr); }
-.wide .card { flex-direction: row; }
-.wide .cover { width: 40%; aspect-ratio: auto; min-height: 124px; }
-.wide .cardText { padding: 8px 8px 6px 14px; }
-.wide .cardSub { display: block; }
+:is(.wide, .trio) { grid-template-columns: minmax(0, 1fr); }
+:is(.wide, .trio) .card { flex-direction: row; }
+:is(.wide, .trio) .cover { width: 40%; aspect-ratio: auto; min-height: 124px; }
+:is(.wide, .trio) .cardText { padding: 8px 8px 6px 14px; }
+:is(.wide, .trio) .cardSub { display: block; }
 
 .section .rows { margin-top: 14px; }
 .rows { margin-top: 20px; }
@@ -130,6 +130,11 @@
   .wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wide .cover { min-height: 150px; }
   .wide .cardTitle { font-size: 18px; }
+  .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trio .card { flex-direction: column; }
+  .trio .cover { width: 100%; aspect-ratio: 3 / 2; min-height: 0; }
+  .trio .cardText { padding: 14px 10px 8px; }
+  .trio .cardTitle { font-size: 18px; }
   .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
   .rows a { height: 100%; }
 }
