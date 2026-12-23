@@ -53,6 +53,18 @@ const tools: LinkItem[] = [
     // eslint-disable-next-line @next/next/no-img-element
     icon: <img src="/tools/higgsfield.png" alt="" />,
   },
+  {
+    title: 'Manychat',
+    sub: 'Send links and reply to Instagram comments automatically',
+    // Terms: the page the partner link opens, checked Dec 23, 2026
+    offer: '30% off your first 3 months of Pro with my link',
+    href: 'https://manychat.partnerlinks.io/uvixskrctlt9',
+    tone: 'logo',
+    external: true,
+    partner: true,
+    // eslint-disable-next-line @next/next/no-img-element
+    icon: <img src="/tools/manychat.png" alt="" />,
+  },
 ];
 
 export default function LinksPage() {
